@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173F35">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Minha dieta">
+  <title>Minha dieta</title>
+  <style>
+    :root {
+      --color-primary:#173F35; --color-secondary:#6B9080; --color-accent:#DCE9DF;
+      --color-background:#F6F7F3; --color-surface:#FFFFFF; --color-surface-hover:#EDF1EC;
+      --color-text:#26332F; --color-text-secondary:#78847D; --color-border:#E3E9E3;
+      --color-success:#27845B; --color-warning:#E5A43B; --color-danger:#C65D55; --color-neutral:#929B96;
+      --radius-card:12px; --radius-button:10px;
+      --font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--color-background);color:var(--color-text);font:14px/1.5 var(--font-family)}
+    button,input,textarea,select{font:inherit;color:inherit}
+    button{cursor:pointer;border:0;background:none}
+    button:disabled{cursor:not-allowed;opacity:.5}
+    button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--color-secondary);outline-offset:3px}
+    button,input,select{min-height:42px}
+    input,select,textarea{width:100%;border:1px solid var(--color-border);border-radius:var(--radius-button);padding:11px 12px;background:var(--color-surface)}
+    input[type=checkbox]{width:18px;min-height:18px;height:18px;accent-color:var(--color-primary);flex:none}
+    textarea{resize:vertical;min-height:80px}
+    label{display:block;font-size:12px;font-weight:600}
+    label>input,label>select,label>textarea{display:block;margin-top:7px;font-size:14px;font-weight:400}
+    h1,h2,h3,p{margin:0}h1{font-size:26px;font-weight:650;letter-spacing:-.8px}h2{font-size:18px;font-weight:650;letter-spacing:-.3px}h3{font-size:15px;font-weight:650}
+    svg{display:block;flex:none}.muted{color:var(--color-text-secondary)}.small{font-size:12px}.eyebrow{font-size:10px;letter-spacing:1.7px;font-weight:700;color:var(--color-secondary)}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:var(--radius-button);padding:10px 15px;font-weight:600;background:var(--color-primary);color:#fff}
+    .button:hover{filter:brightness(1.08)}.button.secondary{background:var(--color-surface-hover);color:var(--color-primary)}.button.outline{border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-text)}.button.danger{background:#C65D5512;color:var(--color-danger)}
+    .icon-button{display:inline-flex;justify-content:center;align-items:center;min-width:36px;min-height:36px;border:1px solid var(--color-border);border-radius:9px;color:var(--color-text-secondary)}
+    .icon-button:hover{background:var(--color-surface-hover)}
+    .sidebar{position:fixed;inset:0 auto 0 0;width:224px;padding:28px 20px 20px;background:var(--color-surface);border-right:1px solid var(--color-border);display:flex;flex-direction:column;gap:28px;overflow:auto}
+    .brand{display:flex;gap:10px;align-items:center;font-size:18px;font-weight:700;letter-spacing:-.5px;color:var(--color-primary)}
+    .brand-icon{width:34px;height:34px;border-radius:10px;background:var(--color-accent);display:grid;place-items:center}
+    .nav{display:grid;gap:6px}.nav button{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--radius-button);color:var(--color-text-secondary);text-align:left}
+    .nav button.active{background:var(--color-accent);color:var(--color-primary);font-weight:650}
+    .mini-heading{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:15px}.mini-heading strong{text-transform:capitalize;font-size:12px}.mini-heading button{min-width:24px;min-height:26px}
+    .mini-week,.mini-days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:3px}.mini-week{color:var(--color-text-secondary);font-size:10px;margin-bottom:8px}.mini-days button{padding:0;min-height:25px;border-radius:6px;font-size:11px;border:1px solid transparent}
+    .mini-days button.in-plan{background:var(--color-surface-hover)}.mini-days button.today{border-color:var(--color-secondary)}.mini-days button.selected{background:var(--color-primary);color:white}
+    .sidebar-plan{border:1px solid var(--color-border);border-radius:var(--radius-card);padding:14px;display:grid;gap:7px;background:var(--color-background)}
+    .sidebar-bottom{margin-top:auto;font-size:11px;color:var(--color-text-secondary);display:grid;gap:8px}.local-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--color-success);margin-right:6px}
+    main{margin-left:224px;padding:30px 34px 40px;max-width:1800px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:27px}.topbar p{margin-top:5px;font-size:13px;color:var(--color-text-secondary)}.profile-button{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:var(--radius-button)}.avatar{width:34px;height:34px;border-radius:50%;background:var(--color-accent);display:grid;place-items:center;color:var(--color-primary)}
+    .card{border:1px solid var(--color-border);border-radius:var(--radius-card);background:var(--color-surface)}
+    .calendar{padding:18px 20px;margin-bottom:20px}.calendar-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.calendar-heading h2{text-transform:capitalize;font-size:15px}.calendar-actions{display:flex;gap:7px;align-items:center}.calendar-actions .button{min-height:34px;font-size:12px;padding:5px 12px}
+    .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}.week-day{display:flex;align-items:center;flex-direction:column;justify-content:center;gap:4px;border-radius:10px;min-height:82px;padding:9px 4px;color:var(--color-text-secondary);border:1px solid transparent}
+    .week-day:hover{background:var(--color-surface-hover)}.week-day .weekday{font-size:10px;letter-spacing:1px;text-transform:uppercase}.week-day .number{font-size:19px;font-weight:600;color:var(--color-text)}.week-day.today{border-color:var(--color-accent)}.week-day.selected{background:var(--color-primary);color:#DCE9DF}.week-day.selected .number{color:#fff}
+    .day-dots{display:flex;gap:3px;height:5px}.day-dots i{width:4px;height:4px;border-radius:50%;background:var(--color-success)}.day-dots i.partial{background:var(--color-warning)}.day-dots i.skipped{background:var(--color-danger)}
+    .home-grid{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:22px;align-items:start}.day-card{overflow:hidden}
+    .day-heading{padding:23px 24px 19px;display:flex;align-items:center;justify-content:space-between;gap:12px}.day-heading p{margin-top:5px;font-size:12px;color:var(--color-text-secondary)}
+    .section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 24px 8px}.section-title h3{font-size:13px}.section-title span{font-size:11px;color:var(--color-secondary)}
+    .meal-list,.med-list{padding:0 24px}.day-row{display:grid;grid-template-columns:50px 34px minmax(0,1fr) auto 15px;gap:12px;align-items:center;width:100%;text-align:left;border-bottom:1px solid var(--color-border);min-height:74px;padding:13px 0}
+    .day-row:last-child{border-bottom:0}.day-row:hover .row-name{color:var(--color-success)}.row-time{font-size:11px;color:var(--color-text-secondary)}.row-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--color-surface-hover);color:var(--color-secondary)}.row-name{font-size:13px;font-weight:600}.row-subtitle{font-size:11px;color:var(--color-text-secondary);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+    .row-content{min-width:0}.row-subtitle{display:block}.chevron{color:var(--color-text-secondary)}.badge{display:inline-flex;align-items:center;border-radius:6px;padding:4px 8px;font-size:10px;line-height:1.2;font-weight:600;white-space:nowrap;background:var(--color-surface-hover);color:var(--color-text-secondary)}
+    .badge.complete,.badge.taken{background:#27845B12;color:var(--color-success)}.badge.partial{background:#E5A43B18;color:#92631D}.badge.skipped{background:#C65D5512;color:var(--color-danger)}.badge.planned{background:var(--color-accent);color:var(--color-primary)}
+    .divider{height:1px;background:var(--color-border);margin:18px 24px}.med-list .day-row{grid-template-columns:34px minmax(0,1fr) auto 15px;min-height:82px}
+    .day-notes{padding:0 24px 23px}.notes-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}.notes-heading h3{font-size:13px}.notes-summary{font-size:12px;color:var(--color-text-secondary);white-space:pre-wrap;overflow-wrap:anywhere}
+    .journal{margin-top:16px;border-top:1px solid var(--color-border);padding-top:10px}.journal summary{cursor:pointer;font-size:12px;color:var(--color-text-secondary);padding:6px 0}.journal-entry{padding:8px 0;font-size:11px;white-space:pre-wrap;border-top:1px solid var(--color-border)}.journal-entry time{display:block;color:var(--color-text-secondary);margin-bottom:3px}
+    .overview{padding:20px;text-align:center}.overview h3{text-align:left;font-size:13px}.ring{width:126px;height:126px;border-radius:50%;background:conic-gradient(var(--color-secondary) calc(var(--progress)*1%),var(--color-surface-hover) 0);margin:23px auto 17px;padding:9px}.ring-inner{width:100%;height:100%;background:var(--color-surface);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column}.ring strong{font-size:26px;font-weight:650;letter-spacing:-1px}.ring span{font-size:10px;color:var(--color-text-secondary)}.overview-caption{font-size:11px;color:var(--color-text-secondary);margin-bottom:18px}
+    .overview-line{display:flex;align-items:center;justify-content:space-between;font-size:12px;margin-top:11px}.overview-line strong{font-size:12px;font-weight:600}.aside-stack{display:grid;gap:18px}.aside-card{padding:18px 20px}.aside-card h3{font-size:13px;margin-bottom:12px}.aside-card p,.aside-card li{font-size:11px;color:var(--color-text-secondary)}.aside-card ul{padding-left:15px;margin:0;display:grid;gap:10px}.aside-card summary{font-size:11px;cursor:pointer;color:var(--color-primary);margin-top:12px}.progress{height:5px;border-radius:5px;background:var(--color-surface-hover);overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:var(--color-secondary);border-radius:5px}.water-line{display:flex;justify-content:space-between;align-items:center;font-size:12px}.water-actions{display:flex;gap:6px;margin-top:14px}.water-actions .button{font-size:10px;min-height:32px;padding:6px 8px;flex:1}
+    .notice{padding:13px 16px;border:1px solid var(--color-border);border-radius:var(--radius-button);background:var(--color-surface-hover);font-size:12px;margin-bottom:18px;color:var(--color-primary)}.notice.warning{background:#E5A43B12;border-color:#E5A43B40;color:#865F20}.notice.error{background:#C65D5512;border-color:#C65D5540;color:var(--color-danger)}.notice p+p{margin-top:6px}.empty{padding:28px 24px;color:var(--color-text-secondary);display:grid;gap:12px;font-size:13px}
+    .profile-toolbar{display:flex;align-items:end;gap:12px;margin-bottom:22px}.profile-toolbar label{flex:1}.profile-toolbar .button{flex:none}.profile-card{padding:24px;margin-bottom:20px}.profile-card>p{font-size:12px;color:var(--color-text-secondary);margin:7px 0 20px}.profile-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.profile-title h2{font-size:16px}.fields{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px}.fields.two{grid-template-columns:1fr 1fr}.profile-actions{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:22px}.profile-actions .button{font-size:12px}
+    .editor{border:1px solid var(--color-border);border-radius:10px;margin-top:12px;overflow:hidden}.editor>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;cursor:pointer;font-size:13px;font-weight:600}.editor>summary::after{content:"+";color:var(--color-secondary);font-size:18px;font-weight:400}.editor[open]>summary::after{content:"−"}.editor-content{padding:0 16px 16px}.editor .fields{grid-template-columns:minmax(0,1fr) 110px 180px}.editor .fields.two{grid-template-columns:1fr 1fr}.group-editor{background:var(--color-background)}.group-editor>summary{font-size:12px}.option-row{display:grid;grid-template-columns:minmax(0,1fr) 90px 72px 36px;gap:10px;align-items:end;margin-top:12px}.option-row .icon-button{margin-bottom:3px}.editor-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:15px}.editor-footer .button{font-size:11px;min-height:34px;padding:7px 11px}.check-label{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:400;margin:16px 0}.check-label input{margin:0}.stack{display:grid;gap:15px}
+    dialog{border:0;padding:0;border-radius:16px;width:min(540px,calc(100vw - 40px));max-height:calc(100vh - 56px);color:var(--color-text);box-shadow:0 24px 90px #173F3533;background:var(--color-surface)}dialog::backdrop{background:#173F353B;backdrop-filter:blur(3px)}.dialog-header{padding:23px 25px 18px;display:flex;justify-content:space-between;align-items:start;gap:20px;border-bottom:1px solid var(--color-border)}.dialog-header h2{font-size:20px}.dialog-header p{font-size:12px;color:var(--color-text-secondary);margin-top:5px}.dialog-body{padding:20px 25px 24px;overflow:auto;max-height:calc(100vh - 160px)}.dialog-body .notice{font-size:11px}.choice-row{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:12px;margin-bottom:20px}.choice-row select{font-size:13px}.choice-row small{display:block;color:var(--color-text-secondary);font-size:10px;margin-top:6px;font-weight:400}.combination{border-top:1px solid var(--color-border);border-bottom:1px solid var(--color-border);padding:18px 0;margin:6px 0 19px}.combination h3{font-size:13px;margin-bottom:13px}.combination-row{display:flex;justify-content:space-between;gap:24px;padding:5px 0;font-size:12px}.combination-row span{color:var(--color-text-secondary)}.combination-row strong{text-align:right;font-weight:600;max-width:70%}.dialog-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.dialog-actions .button{font-size:12px}.dialog-actions .primary-action{width:100%;min-height:45px}.dialog-actions .outline,.dialog-actions .danger{flex:1}.dialog-guidelines{margin:18px 0;color:var(--color-text-secondary);font-size:11px}.dialog-guidelines summary{cursor:pointer;color:var(--color-primary);padding:6px 0}.dialog-guidelines ul{padding-left:18px;display:grid;gap:8px}
+    .toast{position:fixed;bottom:24px;right:25px;max-width:420px;border-radius:12px;background:var(--color-primary);color:white;padding:14px 18px;font-size:12px;box-shadow:0 8px 30px #173F3525;z-index:10}.toast.error{background:var(--color-danger)}.footer-note{margin-top:24px;font-size:10px;color:var(--color-text-secondary)}
+    .analysis-filters{padding:20px;margin-bottom:20px}.analysis-filter-row{display:flex;align-items:end;gap:14px;flex-wrap:wrap}.analysis-filter-row label{flex:1;min-width:150px}.analysis-filter-row .button{flex:none}.analysis-dates{display:flex;gap:14px;flex:2;min-width:300px}.analysis-dates label{min-width:0}.analysis-context{font-size:12px;color:var(--color-text-secondary);margin:14px 0 0}
+    .analysis-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:20px}.analysis-kpi{padding:20px}.analysis-kpi strong{display:block;font-size:30px;font-weight:650;letter-spacing:-1px;margin:7px 0}.analysis-kpi span{font-size:12px;color:var(--color-text-secondary)}.analysis-kpi .kpi-label{font-size:12px;font-weight:600;color:var(--color-text)}
+    .analysis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.analysis-card{padding:22px;min-width:0}.analysis-card.wide{grid-column:1/-1}.analysis-card h2{font-size:15px}.analysis-card>p{font-size:12px;color:var(--color-text-secondary);margin-top:7px}.analysis-rates{display:flex;gap:25px;flex-wrap:wrap;margin-top:15px}.analysis-rates strong{font-size:22px;letter-spacing:-.5px;display:block}.analysis-rates span{font-size:11px;color:var(--color-text-secondary)}
+    .chart-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:10px;color:var(--color-text-secondary);margin:16px 0}.chart-legend span{display:flex;align-items:center;gap:6px}.chart-legend i{width:10px;height:10px;border-radius:3px;display:block}
+    .series-complete,.series-taken{background:var(--color-success)}.series-partial{background:var(--color-warning)}.series-skipped,.series-notTaken{background:var(--color-danger)}.series-missing{background:var(--color-neutral)}.series-upcoming{background:repeating-linear-gradient(135deg,var(--color-surface) 0 3px,var(--color-accent) 3px 6px);border:1px solid var(--color-secondary)}.series-notPlanned{background:var(--color-accent)}
+    .trend-chart{display:flex;gap:8px;margin-top:12px}.trend-axis{width:22px;flex:none;position:relative;height:170px;margin-top:23px;font-size:10px;color:var(--color-text-secondary)}.trend-axis span{position:absolute;right:0;transform:translateY(-50%)}.trend-scroll{overflow-x:auto;min-width:0;flex:1}.trend-bars{display:flex;gap:6px;min-width:100%;border-bottom:1px solid var(--color-border);padding:0 3px}.trend-day{flex:1 0 23px;min-width:23px;padding:0;min-height:0;display:flex;align-items:center;flex-direction:column;gap:7px}.trend-day:hover{background:var(--color-surface-hover)}.trend-count{font-size:10px;color:var(--color-text-secondary);height:16px}.trend-stack{width:min(100%,24px);height:170px;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(to bottom,var(--color-border) 1px,transparent 1px);background-size:100% 50%}.trend-stack i{display:block;flex:none}.trend-date{font-size:9px;color:var(--color-text-secondary);white-space:nowrap;padding-bottom:8px}
+    .ranking-row{margin-top:18px}.ranking-label{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;margin-bottom:8px}.ranking-label strong{font-size:11px;white-space:nowrap}.ranking-track{height:9px;border-radius:5px;background:var(--color-surface-hover);overflow:hidden}.ranking-track span{display:block;height:100%;background:var(--color-danger);border-radius:5px}.ranking-note{font-size:10px;color:var(--color-text-secondary);margin-top:5px}
+    .analysis-table-scroll{overflow-x:auto;margin-top:17px}.analysis-table{border-collapse:collapse;width:100%;font-size:11px;text-align:right;white-space:nowrap}.analysis-table th,.analysis-table td{padding:11px 10px;border-bottom:1px solid var(--color-border)}.analysis-table th{font-weight:600;color:var(--color-text-secondary);font-size:10px}.analysis-table th:first-child,.analysis-table td:first-child{text-align:left;white-space:normal;min-width:140px}.analysis-table td:first-child{font-weight:600}.analysis-table caption{text-align:left;color:var(--color-text-secondary);font-size:11px;padding-bottom:10px}
+    .supp-analysis-row{margin-top:18px}.supp-analysis-row h3{font-size:12px;margin-bottom:8px}.horizontal-stack{height:9px;display:flex;overflow:hidden;border-radius:5px;background:var(--color-surface-hover)}.horizontal-stack span{display:block;height:100%}.supp-analysis-counts{font-size:10px;color:var(--color-text-secondary);margin-top:8px;line-height:1.7}.analysis-observation{display:flex;justify-content:space-between;align-items:start;gap:18px;padding:13px 0;border-bottom:1px solid var(--color-border)}.analysis-observation h3{font-size:12px}.analysis-observation p{font-size:11px;color:var(--color-text-secondary);margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}.analysis-observation .button{min-height:32px;font-size:10px;padding:6px 10px;flex:none}
+    @media(max-width:1000px){.analysis-grid{grid-template-columns:1fr}.analysis-kpis{gap:10px}.analysis-kpi{padding:14px}.analysis-filter-row label{min-width:130px}}
+    [hidden]{display:none!important}
+    @media(max-width:1150px){main{padding:26px 24px}.home-grid{grid-template-columns:minmax(0,1fr) 220px;gap:16px}.day-row{gap:8px}.day-heading,.section-title{padding-left:18px;padding-right:18px}.meal-list,.med-list{padding:0 18px}.day-notes{padding:0 18px 20px}.row-subtitle{max-width:260px}}
+    @media(max-width:900px){.sidebar{width:180px;padding:24px 14px}.brand{font-size:16px}main{margin-left:180px}.home-grid{grid-template-columns:1fr}.aside-stack{grid-template-columns:1fr 1fr}.fields{grid-template-columns:1fr}.profile-toolbar{flex-wrap:wrap}.profile-toolbar label{flex-basis:100%}.editor .fields{grid-template-columns:1fr}.week{gap:3px}}
+    .mobile-month-picker{margin-bottom:16px}.mobile-month-picker>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;font-size:12px;font-weight:600;list-style:none}.mobile-month-picker>summary::after{content:"+";font-size:20px;color:var(--color-secondary)}.mobile-month-picker[open]>summary::after{content:"−"}.mobile-month-picker>summary::-webkit-details-marker{display:none}#mobile-month-slot{padding:0 16px 16px}
+    @media(max-width:600px),(max-width:900px) and (max-height:500px){
+      html{scroll-padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+      body{overflow-wrap:break-word}button,input,select{min-height:44px}input,select,textarea,label>input,label>select,label>textarea,.choice-row select{font-size:16px}input,select,textarea{min-width:0;max-width:100%}input[type=checkbox]{min-height:18px}
+      .sidebar{position:static;width:auto;padding:0;border:0;background:none;display:block}.sidebar .brand,.sidebar-plan,.sidebar-bottom,#desktop-month-slot{display:none}
+      .nav{position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:var(--color-surface);border-top:1px solid var(--color-border);padding:8px max(12px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));box-shadow:0 -4px 18px #173F3508}.nav button{flex-direction:column;justify-content:center;gap:4px;min-height:52px;padding:7px 4px;font-size:11px;text-align:center}.nav svg{width:20px;height:20px}
+      main{margin-left:0;padding:calc(18px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(98px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));min-width:0}
+      .topbar{gap:12px;align-items:start;margin-bottom:18px}.topbar>div{min-width:0}.topbar h1{font-size:25px}.topbar p{font-size:12px}.profile-button{min-width:44px;padding:5px}.profile-button>span:last-child{display:none}
+      .icon-button{min-width:44px;min-height:44px}.calendar{padding:12px;margin-bottom:12px}.calendar-heading{gap:8px;margin-bottom:10px}.calendar-heading h2{font-size:13px}.calendar-actions{gap:4px}.calendar-actions .button{min-height:44px;padding:7px 10px}.week{grid-template-columns:repeat(7,minmax(44px,1fr));gap:2px;overflow-x:auto}.week-day{min-height:72px;padding:7px 2px}.week-day .weekday{font-size:9px;letter-spacing:.3px}.week-day .number{font-size:18px}
+      .mini-heading{margin-bottom:12px}.mini-heading strong{font-size:14px}.mini-heading button{min-width:44px;min-height:44px}.mini-week{font-size:11px}.mini-days{gap:2px}.mini-days button{min-height:44px;font-size:13px}
+      .home-grid{grid-template-columns:minmax(0,1fr);gap:16px}.day-heading{padding:16px;align-items:start}.day-heading>div{min-width:0;flex:1}.day-heading h2{font-size:17px}.section-title{padding:12px 16px 8px;align-items:start;gap:8px}.section-title h3{font-size:12px}.section-title span{font-size:10px;text-align:right}.meal-list,.med-list{padding:0 16px}
+      .day-row,.med-list .day-row{grid-template-columns:42px minmax(0,1fr) 18px;gap:6px 10px;min-height:92px;padding:13px 0}.meal-list .row-icon{display:none}.day-row .row-time{grid-column:1;grid-row:1;align-self:start;padding-top:3px}.day-row .row-content{grid-column:2;grid-row:1}.day-row>.badge{grid-column:2;grid-row:2;justify-self:start;font-size:11px}.day-row .chevron{grid-column:3;grid-row:1/3}.med-list .row-icon{grid-column:1;grid-row:1/3}.row-name{font-size:14px}.row-subtitle{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;max-width:none;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+      .divider{margin:14px 16px}.day-notes{padding:0 16px 18px}.aside-stack{grid-template-columns:minmax(0,1fr);gap:12px}.aside-card,.overview{padding:18px}.aside-card p,.aside-card li{font-size:12px}.water-actions .button{min-height:44px;font-size:12px}.overview{display:grid;grid-template-columns:110px minmax(0,1fr);gap:0 16px;align-items:center}.overview h3{grid-column:1/-1}.ring{grid-column:1;grid-row:2/6;width:106px;height:106px;margin:14px 0 0}.ring strong{font-size:23px}.overview-caption{grid-column:2;margin:12px 0 0;text-align:left}.overview-line{grid-column:2;gap:6px;font-size:11px}.check-label{min-height:44px}.journal summary,.aside-card summary,.dialog-guidelines summary{min-height:44px;padding:12px 0}
+      .profile-toolbar{gap:8px;margin-bottom:16px}.profile-toolbar .button{flex:1;padding:10px 8px;font-size:12px}.profile-card{padding:16px;margin-bottom:16px;min-width:0}.profile-title{flex-wrap:wrap;align-items:start;gap:10px}.profile-title h2{font-size:16px}.profile-title .button{font-size:12px}.fields,.fields.two,.editor .fields,.editor .fields.two{grid-template-columns:minmax(0,1fr);gap:12px}.editor>summary{padding:14px 12px;min-height:48px}.editor>summary>span{min-width:0;overflow-wrap:anywhere}.editor-content{padding:0 12px 14px}.option-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;gap:10px}.option-row>label:first-child{grid-column:1/-1}.option-row .icon-button{margin-bottom:0}.editor-footer{flex-wrap:wrap}.editor-footer .button{min-height:44px;font-size:12px}.profile-actions{flex-direction:column;align-items:stretch;gap:12px}.profile-actions>div{flex-direction:column}.profile-actions .button{min-height:48px}
+      .analysis-filters,.analysis-card{padding:16px}.analysis-filter-row{gap:12px;align-items:stretch}.analysis-filter-row>label{min-width:0;flex-basis:100%}.analysis-filter-row>.button{width:100%;min-height:48px}.analysis-dates{min-width:0;flex-basis:100%;gap:10px}.analysis-dates label{flex:1;min-width:0}.analysis-context{line-height:1.6}.analysis-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}.analysis-kpi{padding:15px}.analysis-kpi strong{font-size:28px}.analysis-grid{grid-template-columns:minmax(0,1fr);gap:16px}.analysis-rates{gap:16px}.chart-legend{gap:10px;font-size:11px}.trend-day{flex-basis:44px;min-width:44px}.trend-date{font-size:11px}.trend-count{font-size:11px}.analysis-table-scroll,.trend-scroll{overscroll-behavior-x:contain}.analysis-table{font-size:12px}.analysis-observation{gap:10px;flex-wrap:wrap}.analysis-observation .button{min-height:44px;font-size:12px}.supp-analysis-counts{font-size:11px}
+      dialog{width:100%;max-width:none;max-height:100dvh;margin:0;border-radius:0}dialog[open]{height:100dvh;display:flex;flex-direction:column}.dialog-header{flex:none;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));gap:12px}.dialog-header>div{min-width:0}.dialog-header h2{font-size:20px;overflow-wrap:anywhere}.dialog-body{flex:1;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior-y:contain;padding:18px max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}.choice-row{grid-template-columns:minmax(0,1fr) 92px;gap:10px}.choice-row small{font-size:11px}.dialog-actions .button{min-height:48px;font-size:13px}.dialog-actions .outline,.dialog-actions .danger{flex-basis:100%}.combination-row{gap:12px;overflow-wrap:anywhere}
+      .toast{inset:auto 12px calc(86px + env(safe-area-inset-bottom,0px));max-width:none;padding:12px 16px;font-size:12px}.footer-note{font-size:11px;line-height:1.7}
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon" data-icon="leaf"></span>Minha dieta</div>
+    <nav class="nav" aria-label="Navegação principal">
+      <button data-view="home" class="active"><span data-icon="home"></span>HOME</button>
+      <button data-view="analysis"><span data-icon="chart"></span>Análise</button>
+      <button data-view="profile"><span data-icon="user"></span>Meu perfil</button>
+    </nav>
+    <div id="desktop-month-slot"><section id="month-calendar" aria-label="Calendário mensal">
+      <div class="mini-heading"><strong id="mini-title"></strong><div style="display:flex"><button id="mini-prev" aria-label="Mês anterior">‹</button><button id="mini-next" aria-label="Mês seguinte">›</button></div></div>
+      <div class="mini-week" aria-hidden="true"><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span><span>D</span></div>
+      <div id="mini-days" class="mini-days"></div>
+    </section></div>
+    <div id="sidebar-plan" class="sidebar-plan"></div>
+    <div class="sidebar-bottom"><p id="storage-label"><span class="local-dot"></span>Dados neste navegador</p><p>Alimentação e suplementações.<br>Sem sincronização ou notificações.</p></div>
+  </aside>
+  <main>
+    <header class="topbar"><div><span class="eyebrow">UM DIA DE CADA VEZ</span><h1 id="page-title">Seu dia</h1><p id="page-subtitle">Seu plano, suas escolhas e seus registros.</p></div><button class="profile-button" data-view="profile" aria-label="Abrir meu perfil"><span class="avatar" data-icon="user"></span><span>Meu perfil</span></button></header>
+    <div id="storage-warning" class="notice error" role="alert" hidden></div>
+    <section id="home-view">
+      <div class="calendar card">
+        <div class="calendar-heading"><h2 id="week-title"></h2><div class="calendar-actions"><button id="week-prev" class="icon-button" aria-label="Semana anterior">‹</button><button id="week-today" class="button outline">Hoje</button><button id="week-next" class="icon-button" aria-label="Semana seguinte">›</button></div></div>
+        <div id="week" class="week" role="group" aria-label="Escolher dia da semana"></div>
+      </div>
+      <details id="mobile-month-picker" class="card mobile-month-picker" hidden><summary>Escolher dia no calendário mensal</summary><div id="mobile-month-slot"></div></details>
+      <div id="day-notice" class="notice" hidden></div>
+      <div class="home-grid">
+        <section class="card day-card" aria-label="Dieta do dia">
+          <div class="day-heading"><div><h2 id="day-title"></h2><p id="day-plan-name"></p></div><span id="day-status" class="badge"></span></div>
+          <div class="section-title"><h3>Alimentação</h3><span id="meal-count"></span></div>
+          <div id="meal-list" class="meal-list"></div>
+          <div class="divider"></div>
+          <div class="section-title"><h3>Suplementações e medicamentos</h3><span id="med-count"></span></div>
+          <div id="med-list" class="med-list"></div>
+          <div class="divider"></div>
+          <section class="day-notes"><div class="notes-heading"><h3>Registros do dia</h3><button id="open-day-record" class="icon-button" aria-label="Adicionar registro do dia">+</button></div><p id="notes-summary" class="notes-summary"></p><details class="journal"><summary>Ver histórico deste dia</summary><div id="journal"></div></details></section>
+        </section>
+        <aside id="overview" class="aside-stack" aria-label="Resumo e orientações do dia"></aside>
+      </div>
+    </section>
+    <section id="profile-view" hidden></section>
+    <section id="analysis-view" hidden></section>
+    <p class="footer-note">Registro pessoal. Não substitui acompanhamento profissional. Interface para computador e celular. Os dados ficam neste navegador; exporte seu histórico regularmente.</p>
+  </main>
+  <dialog id="detail-dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript>Ative JavaScript para escolher alimentos, cadastrar planos e salvar registros.</noscript>
+  <script>
+  (() => {
+    "use strict";
+    const $ = selector => document.querySelector(selector);
+    const escape = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char]));
+    const uid = () => crypto.randomUUID ? crypto.randomUUID() : `id-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    const clone = value => structuredClone(value);
+    const dateKey = (date = new Date()) => `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
+    function parseDate(value) {
+      if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) throw new Error("Informe uma data válida.");
+      const date = new Date(`${value}T12:00:00`);
+      if (!Number.isFinite(date.getTime()) || dateKey(date) !== value) throw new Error("A data informada não existe.");
+      return date;
+    }
+    const shiftDate = (value, delta) => { const date = parseDate(value); date.setDate(date.getDate()+delta); return dateKey(date); };
+    const dateLabel = value => parseDate(value).toLocaleDateString("pt-BR");
+    const stampLabel = value => new Date(value).toLocaleString("pt-BR", { day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit" });
+    const iconPaths = {
+      home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/>',
+      user:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
+      chart:'<path d="M4 3v18h17M8 16v-4m5 4V7m5 9v-6"/>',
+      leaf:'<path d="M20 3C9 2 3 7 4 14s9 10 14 3c3-4 2-10 2-14Z"/><path d="M3 22 16 9"/>',
+      meal:'<path d="M5 3v6m3-6v6m3-6v6M5 9a3 3 0 0 0 6 0M8 12v9M19 3c-4 3-4 9 0 9V3Zm0 9v9"/>',
+      sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>',
+      water:'<path d="M12 3c-3 4-7 8-7 12a7 7 0 0 0 14 0c0-4-4-8-7-12Z"/>',
+      pill:'<path d="m8 4-4 4a6 6 0 0 0 8 8l4-4a6 6 0 0 0-8-8Z" transform="translate(2 2)"/><path d="m8 8 8 8"/>',
+      arrow:'<path d="m9 5 7 7-7 7"/>',
+      close:'<path d="m6 6 12 12M6 18 18 6"/>',
+      trash:'<path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/>'
+    };
+    const icon = (name, size=18) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name] || iconPaths.meal}</svg>`;
+    document.querySelectorAll("[data-icon]").forEach(node => { node.innerHTML = icon(node.dataset.icon); });
+
+    const food = (id, name, amount, unit="g") => ({ id, name, amount, unit });
+    const group = (id, category, label, options, note="") => ({ id, category, label, options, note });
+    const seedPlan = {
+      id:"plano-vazio",name:"Meu plano",start:dateKey(),end:shiftDate(dateKey(),29),waterGoal:null,
+      meals:[],medications:[],guidelines:""
+    };
+    const STORAGE_KEY = "dieta-desktop-v1";
+    const emptyDay = () => ({snapshot:null,meals:{},medications:{},water:[],note:"",weight:null,events:[]});
+    const newState = () => ({version:1,plans:[clone(seedPlan)],days:{}});
+    const object = value => value!==null && typeof value==="object" && !Array.isArray(value);
+    const text = (value,max=2000) => typeof value==="string" && value.length<=max;
+    const validId = value => typeof value==="string" && /^[A-Za-z0-9_-]{1,100}$/.test(value);
+    const quantity = value => value===null || typeof value==="number" && Number.isFinite(value) && value>=0 && value<=10000;
+    const validTime = value => typeof value==="string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
+    const ensure = (condition,message) => {if(!condition) throw new Error(message);};
+    function groupsFor(plan,meal,variant="standard") {
+      if(variant==="standard") return meal.groups;
+      const alternative=plan.meals.find(item=>item.id===variant);
+      ensure(alternative && meal.alternativeMealId===variant,"Substituição de refeição inválida.");
+      return alternative.groups;
+    }
+    function validatePlan(plan) {
+      ensure(object(plan)&&validId(plan.id)&&text(plan.name,80)&&plan.name.trim(),"Nome do plano inválido.");
+      parseDate(plan.start);parseDate(plan.end);
+      ensure(plan.start<=plan.end&&plan.end<=shiftDate(plan.start,3659),"A vigência precisa ter início e fim válidos, com no máximo 3.660 dias.");
+      ensure(plan.waterGoal===null||Number.isInteger(plan.waterGoal)&&plan.waterGoal>0&&plan.waterGoal<=10000,"Meta de água inválida.");
+      ensure(Array.isArray(plan.meals)&&plan.meals.length<=20,"Cadastre no máximo 20 refeições.");
+      ensure(Array.isArray(plan.medications)&&plan.medications.length<=30&&text(plan.guidelines,10000),"Suplementações ou orientações inválidas.");
+      const ids=new Set();
+      for(const meal of plan.meals) {
+        ensure(object(meal)&&validId(meal.id)&&!ids.has(meal.id)&&text(meal.name,80)&&meal.name.trim()&&validTime(meal.time)&&text(meal.note),"Nome, horário ou orientação de refeição inválidos.");ids.add(meal.id);
+        ensure(Array.isArray(meal.groups)&&meal.groups.length>0&&meal.groups.length<=20,"Cada refeição deve ter ao menos um grupo de alimentos.");
+        const groups=new Set();
+        for(const group of meal.groups) {
+          ensure(object(group)&&validId(group.id)&&!groups.has(group.id)&&text(group.category,80)&&group.category.trim()&&text(group.label,80)&&group.label.trim()&&text(group.note),"Grupo de alimentos inválido.");groups.add(group.id);
+          ensure(Array.isArray(group.options)&&group.options.length>0&&group.options.length<=50,"Cada grupo precisa ter entre 1 e 50 opções.");
+          const foods=new Set();
+          for(const food of group.options) {
+            ensure(object(food)&&validId(food.id)&&!foods.has(food.id)&&text(food.name,120)&&food.name.trim()&&quantity(food.amount)&&["g","ml","un"].includes(food.unit),"Nome, quantidade ou unidade de alimento inválidos.");foods.add(food.id);
+          }
+        }
+      }
+      for(const meal of plan.meals) ensure(meal.alternativeMealId===""||typeof meal.alternativeMealId==="string"&&meal.alternativeMealId!==meal.id&&ids.has(meal.alternativeMealId),"A refeição de substituição precisa existir neste plano.");
+      ids.clear();
+      for(const med of plan.medications) {
+        ensure(object(med)&&validId(med.id)&&!ids.has(med.id)&&text(med.name,120)&&med.name.trim()&&(med.time===""||validTime(med.time))&&typeof med.conditional==="boolean"&&text(med.note)&&text(med.warning),"Cadastro de suplementação inválido.");ids.add(med.id);
+      }
+      return plan;
+    }
+    function validateState(value) {
+      ensure(object(value)&&value.version===1&&Array.isArray(value.plans)&&value.plans.length>0&&value.plans.length<=50&&object(value.days),"Histórico incompatível.");
+      const plans=value.plans.map(validatePlan).slice().sort((a,b)=>a.start.localeCompare(b.start));
+      const ids=new Set();
+      plans.forEach((plan,index)=>{ensure(!ids.has(plan.id),"Identificador de plano repetido.");ids.add(plan.id);if(index)ensure(plans[index-1].end<plan.start,"Os períodos dos planos não podem se sobrepor. Início e fim estão incluídos.");});
+      ensure(Object.keys(value.days).length<=3660,"Limite de dias excedido.");
+      const validStamp=stamp=>text(stamp,40)&&Number.isFinite(Date.parse(stamp));
+      for(const [date,day] of Object.entries(value.days)) {
+        parseDate(date);ensure(date<=dateKey(),"Não é possível registrar consumo em dias futuros.");
+        ensure(object(day)&&object(day.meals)&&object(day.medications)&&Array.isArray(day.water)&&Array.isArray(day.events)&&text(day.note)&& (day.weight===null||typeof day.weight==="number"&&Number.isFinite(day.weight)&&day.weight>=20&&day.weight<=500),"Registro diário inválido.");
+        if(day.snapshot) {
+          validatePlan(day.snapshot);
+          const plan=plans.find(item=>item.id===day.snapshot.id);
+          ensure(plan&&plan.start<=date&&plan.end>=date&&day.snapshot.start<=date&&day.snapshot.end>=date,"A vigência não pode retirar dias já registrados. Crie um novo plano para outro período.");
+        }else ensure(!Object.keys(day.meals).length&&!Object.keys(day.medications).length,"Registro alimentar sem plano.");
+        for(const [id,record] of Object.entries(day.meals)) {
+          const meal=day.snapshot.meals.find(item=>item.id===id);
+          ensure(meal&&object(record)&&["complete","partial","skipped"].includes(record.status)&&validStamp(record.at)&&text(record.note)&&Array.isArray(record.items),"Registro de refeição inválido.");
+          const groups=groupsFor(day.snapshot,meal,record.variant),seen=new Set();
+          ensure(record.items.length===groups.length,"Combinação de alimentos incompleta.");
+          for(const item of record.items) {
+            ensure(object(item)&&quantity(item.amount),"Quantidade de consumo inválida.");
+            const group=groups.find(group=>group.id===item.groupId);
+            ensure(group&&!seen.has(item.groupId)&&group.options.some(food=>food.id===item.foodId),"Alimento desconhecido no registro.");seen.add(item.groupId);
+          }
+        }
+        for(const [id,record] of Object.entries(day.medications)) ensure(day.snapshot.medications.some(item=>item.id===id)&&object(record)&&typeof record.planned==="boolean"&&typeof record.taken==="boolean"&&(!record.taken||record.planned)&&text(record.note)&&validStamp(record.at),"Registro de suplementação inválido.");
+        ensure(day.water.length<=1000&&day.events.length<=10000,"Limite de registros diários excedido.");
+        for(const water of day.water)ensure(object(water)&&Number.isInteger(water.amount)&&water.amount>=1&&water.amount<=10000&&validStamp(water.at),"Volume de água inválido.");
+        for(const event of day.events)ensure(object(event)&&text(event.text,6000)&&validStamp(event.at),"Evento de histórico inválido.");
+      }
+      return value;
+    }
+    let state,storageReady=true,view="home",profileDraft,profileDirty=false,dialogContext=null,dialogDirty=false;
+    function toast(message,error=false) {
+      const node=$("#toast");node.textContent=message;node.classList.toggle("error",error);node.hidden=false;
+      const feedback=$("#dialog-feedback");
+      if(feedback){feedback.hidden=!error;feedback.textContent=error?message:"";if(error)feedback.scrollIntoView({block:"nearest"});}
+    }
+    try {
+      const saved=localStorage.getItem(STORAGE_KEY);
+      state=saved?validateState(JSON.parse(saved)):newState();
+      localStorage.setItem(`${STORAGE_KEY}-probe`,"1");localStorage.removeItem(`${STORAGE_KEY}-probe`);
+    }catch(error) {
+      state=newState();storageReady=false;
+      $("#storage-warning").textContent=`Não foi possível carregar ou gravar o histórico: ${error.message} Nenhum novo registro será salvo. Não limpe o armazenamento; recarregue para tentar recuperar os dados.`;
+      $("#storage-warning").hidden=false;$("#storage-label").textContent="Armazenamento indisponível";
+    }
+    const planForDate=(source,date)=>source.days[date]?.snapshot||source.plans.find(plan=>plan.start<=date&&plan.end>=date)||null;
+    const currentPlan=date=>planForDate(state,date);
+    let analysisFilters={preset:"30",planId:"all",start:shiftDate(dateKey(),-29),end:dateKey()};
+    let selectedDate=currentPlan(dateKey())?dateKey():state.plans.slice().sort((a,b)=>a.start.localeCompare(b.start))[0].start;
+    let miniMonth=`${selectedDate.slice(0,7)}-01`;
+    profileDraft=clone(state.plans[0]);
+    const getDay=date=>state.days[date]||emptyDay();
+    const waterTotal=day=>day.water.reduce((total,item)=>total+item.amount,0);
+    function persist(next,message) {
+      if(!storageReady){toast("Armazenamento indisponível. A alteração não foi salva.",true);return false;}
+      try {validateState(next);localStorage.setItem(STORAGE_KEY,JSON.stringify(next));}
+      catch(error){toast(`Não foi possível salvar: ${error.message} A alteração não foi confirmada.`,true);return false;}
+      state=next;toast(message);renderSidebar();renderHome();if(view==="analysis")renderAnalysis();return true;
+    }
+    function persistDay(date,change,message,plan=null) {
+      if(date>dateKey()){toast("Dias futuros são apenas planejamento. Não registre consumo antecipado.",true);return false;}
+      const next=clone(state),day=next.days[date]||=emptyDay(),at=new Date().toISOString();
+      if(plan&&!day.snapshot)day.snapshot=clone(plan);
+      change(day,at);day.events.push({at,text:message});
+      return persist(next,"Registro salvo neste navegador.");
+    }
+    function switchView(nextView) {
+      if(view==="profile"&&nextView!=="profile"&&profileDirty) {
+        if(!confirm("Há alterações do plano não salvas. Descartar e mudar de aba?"))return false;
+        profileDirty=false;profileDraft=clone(state.plans.find(item=>item.id===profileDraft.id)||state.plans[0]);
+      }
+      view=nextView;$("#home-view").hidden=view!=="home";$("#profile-view").hidden=view!=="profile";$("#analysis-view").hidden=view!=="analysis";
+      document.querySelectorAll(".nav [data-view]").forEach(button=>button.classList.toggle("active",button.dataset.view===view));
+      $("#page-title").textContent=view==="home"?"Seu dia":view==="analysis"?"Análise":"Meu perfil";
+      $("#page-subtitle").textContent=view==="home"?"Seu plano, suas escolhas e seus registros.":view==="analysis"?"Entenda o que cumpriu e onde seu plano encontra dificuldades.":"Cadastre a dieta, as opções e o período de cada plano.";
+      if(view==="profile")renderProfile();else if(view==="analysis")renderAnalysis();else renderHome();
+      if(mobileLayout.matches)window.scrollTo({top:0,behavior:"auto"});
+      return true;
+    }
+    document.querySelectorAll("[data-view]").forEach(button=>button.addEventListener("click",()=>switchView(button.dataset.view)));
+    function chooseDate(date) {parseDate(date);if(!switchView("home"))return;selectedDate=date;miniMonth=`${date.slice(0,7)}-01`;renderHome();renderSidebar();if(mobileLayout.matches)$("#mobile-month-picker").open=false;}
+    const mobileLayout=window.matchMedia("(max-width:600px), (max-width:900px) and (max-height:500px)");
+    function syncMobileLayout(){
+      $(mobileLayout.matches?"#mobile-month-slot":"#desktop-month-slot").append($("#month-calendar"));
+      $("#mobile-month-picker").hidden=!mobileLayout.matches;
+      if(!mobileLayout.matches)$("#mobile-month-picker").open=false;
+    }
+    mobileLayout.addEventListener("change",syncMobileLayout);syncMobileLayout();
+    function monthDates(month) {
+      const first=parseDate(month),offset=(first.getDay()+6)%7,last=new Date(first);last.setMonth(last.getMonth()+1);last.setDate(0);
+      return Array.from({length:Math.ceil((offset+last.getDate())/7)*7},(_,index)=>index<offset||index>=offset+last.getDate()?null:shiftDate(month,index-offset));
+    }
+    function renderSidebar() {
+      $("#mini-title").textContent=parseDate(miniMonth).toLocaleDateString("pt-BR",{month:"long",year:"numeric"});
+      $("#mini-days").innerHTML=monthDates(miniMonth).map(date=>date?`<button data-date="${date}" class="${currentPlan(date)?"in-plan ":""}${date===dateKey()?"today ":""}${date===selectedDate?"selected":""}" aria-label="${dateLabel(date)}${date===dateKey()?", hoje":""}" aria-pressed="${date===selectedDate}">${Number(date.slice(-2))}</button>`:'<span></span>').join("");
+      const plan=currentPlan(selectedDate)||state.plans.find(plan=>plan.id===profileDraft.id)||state.plans[0];
+      $("#sidebar-plan").innerHTML=`<span class="eyebrow">MEU PLANO</span><strong class="small">${escape(plan.name)}</strong><span class="muted small">${dateLabel(plan.start)} — ${dateLabel(plan.end)}</span><button class="button outline small" id="sidebar-edit-plan">Editar no perfil</button>`;
+      $("#sidebar-edit-plan").addEventListener("click",()=>{if(view==="profile"&&profileDirty){toast("Salve ou descarte o plano em edição antes de trocar.",true);return;}profileDraft=clone(state.plans.find(item=>item.id===plan.id)||plan);switchView("profile");});
+    }
+    $("#mini-days").addEventListener("click",event=>{const button=event.target.closest("[data-date]");if(button)chooseDate(button.dataset.date);});
+    function changeMonth(delta){const date=parseDate(miniMonth);date.setMonth(date.getMonth()+delta);miniMonth=dateKey(date);renderSidebar();}
+    $("#mini-prev").addEventListener("click",()=>changeMonth(-1));$("#mini-next").addEventListener("click",()=>changeMonth(1));
+    $("#week-prev").addEventListener("click",()=>chooseDate(shiftDate(selectedDate,-7)));$("#week-next").addEventListener("click",()=>chooseDate(shiftDate(selectedDate,7)));$("#week-today").addEventListener("click",()=>chooseDate(dateKey()));
+    $("#week").addEventListener("click",event=>{const button=event.target.closest("[data-date]");if(button)chooseDate(button.dataset.date);});
+    const statusNames={complete:"Concluída",partial:"Parcial",skipped:"Pulada"};
+    const mealSeries={complete:"Concluídas",partial:"Parciais",skipped:"Puladas",missing:"Sem registro",upcoming:"Ainda não devidas"};
+    const medSeries={taken:"Tomado",notTaken:"Não tomei",missing:"Sem registro",upcoming:"Ainda não devidos",notPlanned:"Sem previsão registrada"};
+    const emptyMealCounts=()=>({complete:0,partial:0,skipped:0,missing:0,upcoming:0});
+    const emptyMedCounts=()=>({taken:0,notTaken:0,missing:0,upcoming:0,notPlanned:0});
+    const percentage=(numerator,denominator)=>denominator?Math.round(numerator/denominator*100):null;
+    function analysisRange(source,filters,now=new Date()) {
+      const end=dateKey(now);
+      if(filters.preset==="custom"){
+        parseDate(filters.start);parseDate(filters.end);
+        ensure(filters.start<=filters.end,"O início do período deve ser igual ou anterior ao fim.");
+        ensure(filters.end<=end,"A análise não inclui dias futuros.");
+        return{start:filters.start,end:filters.end};
+      }
+      if(filters.preset==="month")return{start:`${end.slice(0,7)}-01`,end};
+      if(filters.preset==="all"){
+        const plans=source.plans.filter(plan=>filters.planId==="all"||plan.id===filters.planId);
+        const records=Object.keys(source.days).filter(date=>filters.planId==="all"||planForDate(source,date)?.id===filters.planId);
+        return{start:[...plans.map(plan=>plan.start),...records].sort()[0]||end,end};
+      }
+      ensure(["7","30"].includes(filters.preset),"Período de análise inválido.");
+      return{start:shiftDate(end,-(Number(filters.preset)-1)),end};
+    }
+    function aggregateAnalysis(source,filters,now=new Date()) {
+      ensure(filters.planId==="all"||source.plans.some(plan=>plan.id===filters.planId),"Selecione um plano existente.");
+      const range=analysisRange(source,filters,now);
+      ensure(range.start>range.end||range.end<=shiftDate(range.start,3659),"Analise no máximo 3.660 dias por vez. Escolha um período personalizado.");
+      const days=[],meals=new Map(),medications=new Map(),observations=[],total=emptyMealCounts();
+      const today=dateKey(now),minutesNow=now.getHours()*60+now.getMinutes();
+      const due=(date,time)=>date<today||!time||minutesNow>=Number(time.slice(0,2))*60+Number(time.slice(3));
+      let planDays=0;
+      for(let date=range.start;date<=range.end;date=shiftDate(date,1)) {
+        const plan=planForDate(source,date),day=source.days[date]||emptyDay(),counts=emptyMealCounts();
+        if(filters.planId!=="all"&&plan?.id!==filters.planId)continue;
+        if(plan){
+          planDays++;
+          for(const meal of plan.meals){
+            let row=meals.get(meal.id);
+            if(!row){row={id:meal.id,name:meal.name,...emptyMealCounts()};meals.set(meal.id,row);}
+            row.name=meal.name;
+            const record=day.meals[meal.id],status=record?.status||(due(date,meal.time)?"missing":"upcoming");
+            row[status]++;counts[status]++;total[status]++;
+            if(record&&["partial","skipped"].includes(record.status))observations.push({date,name:meal.name,status:record.status,note:record.note});
+          }
+          for(const med of plan.medications){
+            let row=medications.get(med.id);
+            if(!row){row={id:med.id,name:med.name,...emptyMedCounts()};medications.set(med.id,row);}
+            row.name=med.name;
+            const record=day.medications[med.id];
+            const status=med.conditional&&!record?.planned?"notPlanned":record?record.taken?"taken":"notTaken":due(date,med.time)?"missing":"upcoming";
+            row[status]++;
+          }
+        }
+        days.push({date,hasPlan:!!plan,...counts,planned:Object.values(counts).reduce((sum,value)=>sum+value,0)});
+      }
+      const recorded=total.complete+total.partial+total.skipped,eligible=recorded+total.missing;
+      const mealRows=[...meals.values()].map(row=>({...row,recorded:row.complete+row.partial+row.skipped,eligible:row.complete+row.partial+row.skipped+row.missing}));
+      mealRows.sort((a,b)=>b.skipped-a.skipped||b.partial-a.partial||a.name.localeCompare(b.name,"pt-BR"));
+      const medRows=[...medications.values()];
+      return{...range,days,planDays,total,recorded,eligible,completion:percentage(total.complete,eligible),coverage:percentage(recorded,eligible),meals:mealRows,medications:medRows,observations:observations.sort((a,b)=>b.date.localeCompare(a.date))};
+    }
+    const chartLegend=series=>`<div class="chart-legend">${Object.entries(series).map(([key,label])=>`<span><i class="series-${key}" aria-hidden="true"></i>${label}</span>`).join("")}</div>`;
+    function renderAnalysis() {
+      if(!storageReady){$("#analysis-view").innerHTML='<div class="notice error" role="alert">O histórico não está disponível com segurança. Recarregue a página antes de consultar a análise; não serão exibidos números de um histórico vazio.</div>';return;}
+      if(analysisFilters.planId!=="all"&&!state.plans.some(plan=>plan.id===analysisFilters.planId)){
+        analysisFilters.planId="all";toast("O plano do filtro anterior não existe mais. A análise foi aberta com todos os planos.");
+      }
+      $("#analysis-view").innerHTML=`<form id="analysis-form" class="card analysis-filters" novalidate><div class="analysis-filter-row">
+        <label>Período<select name="preset">${[["7","Últimos 7 dias"],["30","Últimos 30 dias"],["month","Este mês"],["all","Todo o histórico"],["custom","Personalizado"]].map(([value,label])=>`<option value="${value}" ${analysisFilters.preset===value?"selected":""}>${label}</option>`).join("")}</select></label>
+        <label>Plano<select name="planId"><option value="all">Todos os planos</option>${state.plans.map(plan=>`<option value="${plan.id}" ${analysisFilters.planId===plan.id?"selected":""}>${escape(plan.name)} · ${dateLabel(plan.start)} a ${dateLabel(plan.end)}</option>`).join("")}</select></label>
+        <div id="analysis-dates" class="analysis-dates" ${analysisFilters.preset!=="custom"?"hidden":""}><label>Início<input name="start" type="date" value="${analysisFilters.start}" max="${dateKey()}"></label><label>Fim<input name="end" type="date" value="${analysisFilters.end}" max="${dateKey()}"></label></div>
+        <button type="submit" class="button">Aplicar filtros</button></div><p class="analysis-context">Contagens usam o registro mais recente de cada refeição, sem somar correções do log. Clique em um dia ou em “Ver dia” para abrir os detalhes na HOME.</p></form>
+        <div id="analysis-feedback" class="notice error" role="alert" hidden></div><div id="analysis-results"></div>`;
+      renderAnalysisResults();
+    }
+    function renderAnalysisResults() {
+      let report;
+      try{report=aggregateAnalysis(state,analysisFilters);}
+      catch(error){$("#analysis-feedback").textContent=error.message;$("#analysis-feedback").hidden=false;$("#analysis-results").innerHTML="";return;}
+      $("#analysis-feedback").hidden=true;
+      const ranked=report.meals.filter(row=>row.skipped>0),maxSkipped=ranked[0]?.skipped||0;
+      const leaders=ranked.filter(row=>row.skipped===maxSkipped).map(row=>row.name);
+      const chartDays=report.days.filter(day=>day.hasPlan),maxDay=Math.max(0,...chartDays.map(day=>day.planned));
+      const context=report.planDays?`${dateLabel(report.start)} a ${dateLabel(report.end)} · ${report.planDays} dia(s) com plano vigente.`:"Nenhum dia com plano vigente neste período. Cadastre a vigência no Perfil ou escolha outro período.";
+      const rankingSummary=ranked.length?`Mais vezes marcadas como puladas: ${leaders.join(", ")} (${maxSkipped} vez(es) cada).`:"Nenhuma refeição foi marcada como pulada neste período.";
+      const kpis=[["complete","Concluídas","Você confirmou a refeição."],["partial","Parciais","Você informou cumprimento parcial."],["skipped","Puladas","Você marcou “Pulei”."],["missing","Sem registro","Já devidas, sem confirmação."]];
+      $("#analysis-results").innerHTML=`<div class="notice"><p>${escape(context)}</p><p>${escape(rankingSummary)} ${report.total.missing?`Há ${report.total.missing} refeição(ões) devida(s) sem registro; isso não confirma que foram puladas.`:""}</p></div>
+        <div class="analysis-kpis">${kpis.map(([key,label,note])=>`<div class="card analysis-kpi" data-analysis-kpi="${key}"><span class="kpi-label">${label}</span><strong>${report.total[key]}</strong><span>${note}</span></div>`).join("")}</div>
+        <div class="analysis-grid">
+          <section class="card analysis-card wide"><h2>Evolução diária</h2><p>Quantidade de refeições por dia. As barras incluem as refeições de hoje que ainda não chegaram ao horário.</p>
+            <div class="analysis-rates"><div data-analysis-rate="completion"><strong>${report.completion===null?"—":`${report.completion}%`}</strong><span>Cumprimento · ${report.total.complete}/${report.eligible} devidas concluídas</span></div><div data-analysis-rate="coverage"><strong>${report.coverage===null?"—":`${report.coverage}%`}</strong><span>Cobertura · ${report.recorded}/${report.eligible} devidas registradas</span></div><div><strong>${report.total.upcoming}</strong><span>Ainda não devidas hoje · fora dos percentuais</span></div></div>
+            ${chartLegend(mealSeries)}
+            ${maxDay?`<div class="trend-chart"><div class="trend-axis" aria-hidden="true"><span style="top:0">${maxDay}</span><span style="top:50%">${maxDay/2}</span><span style="top:100%">0</span></div><div class="trend-scroll"><div class="trend-bars">${chartDays.map(day=>{const label=`${dateLabel(day.date)}: ${Object.entries(mealSeries).map(([key,name])=>`${day[key]} ${name.toLocaleLowerCase("pt-BR")}`).join(", ")}`;return `<button class="trend-day" data-analysis-date="${day.date}" aria-label="${escape(label)}" title="${escape(label)}"><span class="trend-count">${day.planned||"—"}</span><span class="trend-stack" aria-hidden="true">${Object.keys(mealSeries).reverse().map(key=>`<i class="series-${key}" style="height:${day[key]/maxDay*170}px"></i>`).join("")}</span><span class="trend-date">${day.date.slice(8)}/${day.date.slice(5,7)}</span></button>`;}).join("")}</div></div></div>`:'<div class="empty">Ainda não há refeições previstas para comparar neste período.</div>'}
+            <p>“Sem registro” é ausência de informação, não refeição pulada. Dias fora da vigência não geram pendências e não aparecem no gráfico; o dia atual está em andamento.</p>
+          </section>
+          <section class="card analysis-card"><h2>Refeições mais puladas</h2><p>Ranking por número de vezes em que você marcou “Pulei”.</p>${ranked.length?ranked.slice(0,5).map(row=>`<div class="ranking-row" data-skipped-meal="${row.id}"><div class="ranking-label"><span>${escape(row.name)}</span><strong>${row.skipped} vez(es)</strong></div><div class="ranking-track"><span style="width:${row.skipped/maxSkipped*100}%"></span></div><p class="ranking-note">${percentage(row.skipped,row.eligible)}% das ${row.eligible} refeições devidas deste tipo foram marcadas como puladas.</p></div>`).join(""):'<div class="empty">Nenhuma refeição marcada como pulada. Falta de registro não entra neste ranking.</div>'}${ranked.length>5?'<p>Mostrando as cinco com mais registros de refeição pulada. A tabela abaixo inclui todas.</p>':""}</section>
+          <section class="card analysis-card"><h2>Suplementações</h2><p>Uso informado, sem avaliar doses ou inferir esquecimento.</p>${chartLegend(medSeries)}
+            ${report.medications.length?report.medications.map(row=>{const total=Object.keys(medSeries).reduce((sum,key)=>sum+row[key],0);return `<div class="supp-analysis-row" data-analysis-med="${row.id}"><h3>${escape(row.name)}</h3><div class="horizontal-stack" aria-hidden="true">${Object.keys(medSeries).map(key=>`<span class="series-${key}" style="width:${total?row[key]/total*100:0}%"></span>`).join("")}</div><p class="supp-analysis-counts">${Object.entries(medSeries).map(([key,name])=>`${row[key]} ${name.toLocaleLowerCase("pt-BR")}`).join(" · ")}</p></div>`;}).join(""):'<div class="empty">Nenhuma suplementação prevista neste período.</div>'}
+            <p>Usos condicionais só são devidos quando você informou previsão. “Sem previsão registrada” e horários ainda não devidos não são falhas de uso.</p>
+          </section>
+          <section class="card analysis-card wide"><h2>Por refeição</h2><div class="analysis-table-scroll"><table class="analysis-table"><caption>Contagens de todo o período, considerando o plano preservado em cada dia registrado.</caption><thead><tr><th scope="col">Refeição</th><th scope="col">Concluídas</th><th scope="col">Parciais</th><th scope="col">Puladas</th><th scope="col">Sem registro</th><th scope="col">Ainda não devidas</th><th scope="col">Cumprimento</th></tr></thead><tbody>${report.meals.map(row=>`<tr data-analysis-meal="${row.id}"><th scope="row">${escape(row.name)}</th><td>${row.complete}</td><td>${row.partial}</td><td>${row.skipped}</td><td>${row.missing}</td><td>${row.upcoming}</td><td>${row.eligible?`${percentage(row.complete,row.eligible)}%`:"—"}</td></tr>`).join("")||'<tr><td colspan="7">Nenhuma refeição neste período.</td></tr>'}</tbody></table></div></section>
+          <section class="card analysis-card wide"><h2>Parciais e puladas: suas observações</h2><p>As ${Math.min(15,report.observations.length)} mais recentes de ${report.observations.length} registro(s). As contagens acima incluem todo o período; as causas não são inferidas pelo site.</p>${report.observations.slice(0,15).map(item=>`<div class="analysis-observation"><div><h3>${escape(item.name)} · ${dateLabel(item.date)} <span class="badge ${item.status}">${statusNames[item.status]}</span></h3><p>${escape(item.note||"Sem observação informada.")}</p></div><button class="button outline" data-analysis-date="${item.date}">Ver dia</button></div>`).join("")||'<div class="empty">Nenhum registro parcial ou pulado neste período.</div>'}</section>
+        </div>`;
+      const trendScroll=$("#analysis-results .trend-scroll");
+      if(trendScroll)trendScroll.scrollLeft=trendScroll.scrollWidth;
+    }
+    $("#analysis-view").addEventListener("change",event=>{
+      if(event.target.name==="preset")$("#analysis-dates").hidden=event.target.value!=="custom";
+    });
+    $("#analysis-view").addEventListener("submit",event=>{
+      event.preventDefault();
+      const form=event.target;
+      analysisFilters={preset:form.elements.preset.value,planId:form.elements.planId.value,start:form.elements.start.value,end:form.elements.end.value};
+      renderAnalysisResults();
+    });
+    $("#analysis-view").addEventListener("click",event=>{
+      const button=event.target.closest("[data-analysis-date]");
+      if(button)chooseDate(button.dataset.analysisDate);
+    });
+    const portion=food=>food.amount===null?"porção não informada":`${food.amount} ${food.unit}`;
+    function renderHome() {
+      const day=getDay(selectedDate),plan=currentPlan(selectedDate),future=selectedDate>dateKey(),date=parseDate(selectedDate);
+      const monday=shiftDate(selectedDate,-((date.getDay()+6)%7)),sunday=shiftDate(monday,6);
+      $("#week-title").textContent=monday.slice(0,7)===sunday.slice(0,7)?parseDate(monday).toLocaleDateString("pt-BR",{month:"long",year:"numeric"}):`${dateLabel(monday)} — ${dateLabel(sunday)}`;
+      $("#week").innerHTML=Array.from({length:7},(_,index)=>{const key=shiftDate(monday,index),records=Object.values(getDay(key).meals);return `<button class="week-day ${key===selectedDate?"selected ":""}${key===dateKey()?"today":""}" data-date="${key}" aria-pressed="${key===selectedDate}" ${key===dateKey()?'aria-current="date"':""} aria-label="${escape(parseDate(key).toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"}))}${key===dateKey()?", hoje":""}, ${records.length} refeições registradas"><span class="weekday">${parseDate(key).toLocaleDateString("pt-BR",{weekday:"short"}).replace(".","")}</span><span class="number">${parseDate(key).getDate()}</span><span class="day-dots" aria-hidden="true">${records.map(record=>`<i class="${record.status}"></i>`).join("")}</span></button>`;}).join("");
+      $("#day-title").textContent=`Dia ${date.getDate()} de ${date.toLocaleDateString("pt-BR",{month:"long"})}`;
+      $("#day-plan-name").textContent=plan?`${plan.name} · ${dateLabel(plan.start)} a ${dateLabel(plan.end)}${day.snapshot?" · versão preservada no histórico":""}`:"Nenhum plano cadastrado para esta data.";
+      const complete=Object.values(day.meals).filter(record=>record.status==="complete").length;
+      $("#day-status").className=`badge ${future?"planned":plan?.meals.length&&complete===plan.meals.length?"complete":""}`;
+      $("#day-status").textContent=!plan?.meals.length?"Sem refeições cadastradas":future?"Planejamento":complete===plan.meals.length?"Refeições concluídas":day.events.length?"Em andamento":"Sem registros";
+      $("#day-notice").hidden=!future;
+      $("#day-notice").textContent=`Prévia de ${dateLabel(selectedDate)}. Você pode explorar as combinações, mas só registrar no próprio dia ou depois. A vigência pode ser alterada no Perfil.`;
+      $("#meal-count").textContent=plan?`${complete} de ${plan.meals.length} concluídas`:"Sem refeições previstas";
+      $("#meal-list").innerHTML=plan?.meals.length?plan.meals.slice().sort((a,b)=>a.time.localeCompare(b.time)).map(meal=>{
+        const record=day.meals[meal.id],status=record?.status|| (future?"planned":"");
+        const preview=record?record.status==="skipped"?"Nenhum consumo informado.":describeMeal(plan,meal,record).join(" · "):meal.groups.map(group=>group.options[0].name).join(" · ");
+        return `<button class="day-row" data-meal="${meal.id}"><span class="row-time">${meal.time}</span><span class="row-icon">${icon(meal.id==="breakfast"?"sun":"meal")}</span><span class="row-content"><span class="row-name">${escape(meal.name)}</span><span class="row-subtitle">${escape(preview)}</span></span><span class="badge ${status}">${record?statusNames[status]:future?"Planejada":"Pendente"}</span><span class="chevron">${icon("arrow",14)}</span></button>`;
+      }).join(""):'<div class="empty"><p>Cadastre ou importe seu plano no Perfil. Se já houver uma dieta cadastrada, escolha uma data dentro da vigência.</p><button class="button secondary" id="empty-profile">Cadastrar ou importar plano</button></div>';
+      const expected=plan?plan.medications.filter(med=>!med.conditional||day.medications[med.id]?.planned):[];
+      const taken=expected.filter(med=>day.medications[med.id]?.taken).length;
+      $("#med-count").textContent=plan?`${taken} de ${expected.length} usos registrados`:"Sem suplementações previstas";
+      $("#med-list").innerHTML=plan&&plan.medications.length?plan.medications.map(med=>{
+        const record=day.medications[med.id];
+        const status=record?.taken?"taken":record?.planned?"skipped":"";
+        const label=record?.taken?"Tomado":record?record.planned?"Não tomei":"Não previsto":med.conditional?"Conforme orientação":future?"Previsto":"Pendente";
+        return `<button class="day-row" data-med="${med.id}"><span class="row-icon">${icon("pill")}</span><span class="row-content"><span class="row-name">${escape(med.name)}</span><span class="row-subtitle">${record?`Registrado em ${stampLabel(record.at)}`:`${escape(med.time||(!med.conditional?"Ao acordar":"Uso condicional"))} · ${escape(med.note)}`}</span></span><span class="badge ${status}">${label}</span><span class="chevron">${icon("arrow",14)}</span></button>`;
+      }).join(""):'<div class="empty">Nenhuma suplementação prevista neste dia.</div>';
+      $("#notes-summary").textContent=[waterTotal(day)?`${waterTotal(day).toLocaleString("pt-BR")} ml de água registrados`:"",day.weight!==null?`Peso: ${day.weight} kg`:"",day.note].filter(Boolean).join("\n")||"Adicionar observação, água, peso ou outro registro.";
+      $("#journal").innerHTML=day.events.length?day.events.slice().reverse().map(event=>`<div class="journal-entry"><time>${stampLabel(event.at)}</time>${escape(event.text)}</div>`).join(""):'<p class="muted small">Nenhum registro neste dia.</p>';
+      const total=plan?.meals.length||0,recorded=Object.keys(day.meals).length,goal=plan?.waterGoal??null,guidelines=(plan?.guidelines||"").split("\n").filter(Boolean);
+      $("#overview").innerHTML=`<section class="card overview"><h3>Resumo do dia</h3><div class="ring" style="--progress:${total?complete/total*100:0}"><div class="ring-inner"><strong>${total?`${complete}<span style="display:inline;font-size:19px"> / ${total}</span>`:"—"}</strong><span>${total?"refeições concluídas":"cadastre seu plano"}</span></div></div><p class="overview-caption">${!total?"Cadastre ou importe sua dieta no Perfil.":future?"Um plano para seguir, sem pressa.":"Cada registro ajuda a entender sua rotina."}</p><div class="overview-line"><span>Refeições registradas</span><strong>${recorded}</strong></div><div class="overview-line"><span>${future?"Ainda planejadas":"Sem registro"}</span><strong>${total-recorded}</strong></div><div class="overview-line"><span>Suplementações</span><strong>${taken} / ${expected.length}</strong></div></section>
+        <section class="card aside-card"><h3>Hidratação</h3><div class="water-line"><span>${waterTotal(day).toLocaleString("pt-BR")} ml</span><span class="muted">${goal?`/ ${goal.toLocaleString("pt-BR")} ml`:"Sem meta cadastrada"}</span></div>${goal?`<div class="progress"><span style="width:${Math.min(100,waterTotal(day)/goal*100)}%"></span></div>`:""}<p>${goal?"Meta cadastrada no plano.":"Cadastre a meta orientada pelo profissional, se houver."}</p><div class="water-actions"><button class="button secondary" data-water="200" ${future?"disabled":""}>+200 ml</button><button class="button secondary" data-water="300" ${future?"disabled":""}>+300 ml</button><button class="button secondary" data-water="500" ${future?"disabled":""}>+500 ml</button></div></section>
+        <section class="card aside-card"><h3>Orientações do plano</h3>${guidelines.length?`<ul>${guidelines.slice(0,3).map(line=>`<li>${escape(line)}</li>`).join("")}</ul>${guidelines.length>3?`<details><summary>Ver todas as orientações</summary><ul style="margin-top:10px">${guidelines.slice(3).map(line=>`<li>${escape(line)}</li>`).join("")}</ul></details>`:""}`:"<p>Cadastre as orientações no Perfil.</p>"}<p style="margin-top:15px">Os horários e as observações servem de lembrete dentro do site. Não há notificações agendadas.</p></section>`;
+      $("#empty-profile")?.addEventListener("click",()=>switchView("profile"));
+    }
+    function describeMeal(plan,meal,record) {
+      return record.items.map(item=>{const group=groupsFor(plan,meal,record.variant).find(group=>group.id===item.groupId),food=group.options.find(food=>food.id===item.foodId);return `${food.name}${item.amount===null?" · quantidade não informada":` · ${item.amount} ${food.unit}`}`;});
+    }
+    $("#meal-list").addEventListener("click",event=>{const button=event.target.closest("[data-meal]");if(button)openMeal(button.dataset.meal);});
+    $("#med-list").addEventListener("click",event=>{const button=event.target.closest("[data-med]");if(button)openMed(button.dataset.med);});
+    $("#overview").addEventListener("click",event=>{const button=event.target.closest("[data-water]");if(button)addWater(Number(button.dataset.water));});
+    function addWater(amount){if(!Number.isInteger(amount)||amount<1||amount>10000){toast("Informe um volume inteiro entre 1 e 10.000 ml.",true);return false;}return persistDay(selectedDate,(day,at)=>day.water.push({amount,at}),`Água: +${amount} ml.`);}
+    function dialogFrame(title,subtitle,body) {
+      $("#detail-dialog").innerHTML=`<header class="dialog-header"><div><h2 id="dialog-title">${escape(title)}</h2><p>${escape(subtitle)}</p></div><button class="icon-button" data-close aria-label="Fechar painel">${icon("close")}</button></header><div class="dialog-body"><div id="dialog-feedback" class="notice error" role="alert" hidden></div>${body}</div>`;
+    }
+    function openDialog(){dialogDirty=false;$("#detail-dialog").showModal();}
+    function closeDialog(){if(dialogDirty&&!confirm("Há escolhas não registradas. Fechar e descartar essas alterações?"))return;dialogDirty=false;$("#detail-dialog").close();}
+    $("#detail-dialog").addEventListener("cancel",event=>{event.preventDefault();closeDialog();});
+    $("#detail-dialog").addEventListener("click",event=>{if(event.target.closest("[data-close]")||event.target===$("#detail-dialog"))closeDialog();});
+    $("#detail-dialog").addEventListener("close",()=>{dialogContext=null;dialogDirty=false;});
+    function openMeal(id) {
+      const plan=currentPlan(selectedDate),meal=plan.meals.find(meal=>meal.id===id),record=getDay(selectedDate).meals[id];
+      const variant=record?.variant||"standard";
+      const draft=record&&record.status!=="skipped"?clone(record):{variant,items:groupsFor(plan,meal,variant).map(group=>{
+        const selected=record?.items.find(item=>item.groupId===group.id),food=group.options.find(food=>food.id===selected?.foodId)||group.options[0];
+        return{groupId:group.id,foodId:food.id,amount:food.amount};
+      }),note:record?.note||""};
+      dialogContext={type:"meal",date:selectedDate,plan,meal,draft};
+      renderMealDialog();openDialog();
+    }
+    function renderMealDialog() {
+      const ctx=dialogContext,groups=groupsFor(ctx.plan,ctx.meal,ctx.draft.variant),future=ctx.date>dateKey(),saved=getDay(ctx.date).meals[ctx.meal.id];
+      const alternative=ctx.plan.meals.find(meal=>meal.id===ctx.meal.alternativeMealId);
+      dialogFrame("Monte sua refeição",`${ctx.meal.name} · ${dateLabel(ctx.date)} · ${ctx.meal.time}`,`<form id="meal-form">
+        ${future?'<div class="notice">Prévia do plano. Escolhas podem ser exploradas, mas não registradas antes da data.</div>':""}
+        ${saved?`<div class="notice">${statusNames[saved.status]} · registro de ${stampLabel(saved.at)}. Uma nova confirmação gera uma correção no histórico.</div>`:""}
+        ${alternative?`<label style="margin-bottom:20px">Conjunto da refeição<select id="meal-variant"><option value="standard" ${ctx.draft.variant==="standard"?"selected":""}>${escape(ctx.meal.name)} do plano</option><option value="${alternative.id}" ${ctx.draft.variant===alternative.id?"selected":""}>Substituir pelo ${escape(alternative.name.toLocaleLowerCase("pt-BR"))} inteiro</option></select></label>`:""}
+        ${groups.map(group=>{const item=ctx.draft.items.find(item=>item.groupId===group.id),food=group.options.find(food=>food.id===item.foodId);return `<div class="choice-row" data-choice-group="${group.id}"><label>${escape(group.category)} · ${escape(group.label)}<select data-food>${group.options.map(food=>`<option value="${food.id}" ${food.id===item.foodId?"selected":""}>${escape(food.name)} · ${portion(food)}</option>`).join("")}</select><small>${escape(group.note||"Opções cadastradas no plano alimentar.")}</small></label><label>Consumo (${food.unit})<input data-amount type="number" min="0" max="10000" step="any" value="${item.amount??""}" placeholder="${food.amount===null?"Opcional":food.amount}"><small>${food.amount===null?"Sem porção presumida":`Plano: ${portion(food)}`}</small></label></div>`;}).join("")}
+        <div id="combination" class="combination"></div>
+        <label>Extras ou observação<textarea id="meal-note" maxlength="2000" rows="2" placeholder="Ex.: comi metade, acrescentei outro alimento…">${escape(ctx.draft.note)}</textarea></label>
+        <details class="dialog-guidelines"><summary>Orientações desta refeição</summary><p style="margin-top:8px">${escape(ctx.meal.note||"Siga as opções e quantidades cadastradas no plano.")}</p><p style="margin-top:8px">Registre o consumo real. Porções não informadas no documento não são presumidas. “Concluída” é sua confirmação, não uma avaliação nutricional automática.</p></details>
+        <div class="dialog-actions"><button class="button primary-action" type="submit" ${future?"disabled":""}>${saved?"Atualizar registro da refeição":"Registrar refeição"}</button><button class="button outline" type="button" data-meal-status="partial" ${future?"disabled":""}>Registrar parcial</button><button class="button danger" type="button" data-meal-status="skipped" ${future?"disabled":""}>Pulei esta refeição</button></div>
+      </form>`);renderCombination();
+    }
+    function readMealDraft() {
+      const ctx=dialogContext;
+      ctx.draft.items=groupsFor(ctx.plan,ctx.meal,ctx.draft.variant).map(group=>{const row=$("#detail-dialog").querySelector(`[data-choice-group="${group.id}"]`),input=row.querySelector("[data-amount]");return{groupId:group.id,foodId:row.querySelector("[data-food]").value,amount:input.value===""?null:Number(input.value)};});
+      ctx.draft.note=$("#meal-note").value;
+    }
+    function renderCombination() {
+      const ctx=dialogContext;
+      $("#combination").innerHTML=`<h3>Sua combinação</h3>${groupsFor(ctx.plan,ctx.meal,ctx.draft.variant).map(group=>{const item=ctx.draft.items.find(item=>item.groupId===group.id),food=group.options.find(food=>food.id===item.foodId);return `<div class="combination-row"><span>${escape(group.label)}</span><strong>${escape(food.name)}<br><span>${item.amount===null?"Quantidade não informada":`${item.amount} ${food.unit}`}</span></strong></div>`;}).join("")}`;
+    }
+    function recordMeal(status) {
+      const ctx=dialogContext,form=$("#meal-form");
+      if(status!=="skipped"&&!form.reportValidity())return;
+      readMealDraft();
+      if(status==="skipped")ctx.draft.items.forEach(item=>{item.amount=null;});
+      if(status==="complete") {
+        const incomplete=groupsFor(ctx.plan,ctx.meal,ctx.draft.variant).some(group=>{const item=ctx.draft.items.find(item=>item.groupId===group.id),food=group.options.find(food=>food.id===item.foodId);return group.category!=="Folhas"&&(item.amount===0||item.amount===null&&food.amount!==null);});
+        if(incomplete){toast("Ajuste as quantidades vazias ou zero, ou registre a refeição como parcial.",true);return;}
+      }
+      const record={...clone(ctx.draft),status,note:ctx.draft.note.trim()},description=status==="skipped"?"Nenhum consumo informado.":describeMeal(ctx.plan,ctx.meal,record).join("\n");
+      if(persistDay(ctx.date,(day,at)=>{day.meals[ctx.meal.id]={...record,at};},`${ctx.meal.name} — ${statusNames[status]}${getDay(ctx.date).meals[ctx.meal.id]?" (correção)":""}\n${description}${record.note?`\n${record.note}`:""}`,ctx.plan)){dialogDirty=false;$("#detail-dialog").close();}
+    }
+    function openMed(id) {
+      const plan=currentPlan(selectedDate),med=plan.medications.find(med=>med.id===id),record=getDay(selectedDate).medications[id],future=selectedDate>dateKey();
+      dialogContext={type:"med",date:selectedDate,plan,med};
+      dialogFrame(med.name,`${dateLabel(selectedDate)} · ${med.time||(!med.conditional?"Ao acordar":"Conforme orientação")}`,`<form id="med-form"><div class="notice"><p><strong>Orientação cadastrada</strong></p><p>${escape(med.note||"Confirme a orientação com o profissional.")}</p></div>${med.warning?`<div class="notice warning">${escape(med.warning)}</div>`:""}${record?`<p class="muted small" style="margin-bottom:16px">Último registro: ${record.taken?"tomado":record.planned?"não tomei":"sem previsão"} · ${stampLabel(record.at)}</p>`:""}${med.conditional?`<label class="check-label"><input id="med-planned" type="checkbox" ${record?.planned?"checked":""}>Houve previsão de uso neste dia, conforme orientação confirmada</label>`:""}<label>Observação do uso<textarea id="med-note" maxlength="2000" rows="3" placeholder="Horário real, orientação confirmada ou observação…">${escape(record?.note||"")}</textarea></label><p class="muted small" style="margin-top:14px">Este registro não recomenda tomar, alterar ou compensar uma dose. ${future?"Dia futuro: somente consulta.":""}</p><div class="dialog-actions"><button class="button primary-action" type="submit" ${future||med.conditional&&!record?.planned?"disabled":""}>Registrar uso — tomei</button><button class="button outline" type="button" data-med-skip ${future?"disabled":""}>${med.conditional?"Salvar sem marcar uso":"Registrar que não tomei"}</button></div></form>`);openDialog();
+    }
+    function recordMed(taken) {
+      const ctx=dialogContext,planned=!ctx.med.conditional||$("#med-planned").checked,note=$("#med-note").value.trim();
+      if(taken&&!planned){toast("Indique a previsão de uso conforme a orientação confirmada antes de registrar.",true);return;}
+      if(persistDay(ctx.date,(day,at)=>{day.medications[ctx.med.id]={taken,planned,note,at};},`${ctx.med.name} — ${taken?"uso registrado":planned?"não tomei":"sem previsão de uso"}${note?`\n${note}`:""}`,ctx.plan)){dialogDirty=false;$("#detail-dialog").close();}
+    }
+    $("#open-day-record").addEventListener("click",()=>{
+      const day=getDay(selectedDate),future=selectedDate>dateKey();dialogContext={type:"day",date:selectedDate};
+      dialogFrame("Registros do dia",dateLabel(selectedDate),`<form id="day-form" class="stack"><label>Adicionar água (ml)<input name="water" type="number" min="1" max="10000" step="1" placeholder="Ex.: 300"></label><label>Peso em kg (opcional)<input name="weight" type="number" min="20" max="500" step="0.1" value="${day.weight??""}"></label><label>Observação do dia<textarea name="note" maxlength="2000" rows="4" placeholder="Como foi sua alimentação hoje?">${escape(day.note)}</textarea></label><p class="muted small">Água já registrada: ${waterTotal(day).toLocaleString("pt-BR")} ml.${future?" Dia futuro: apenas consulta.":""}</p><button class="button" type="submit" ${future?"disabled":""}>Salvar registro do dia</button></form>`);openDialog();
+    });
+    $("#detail-dialog").addEventListener("input",event=>{
+      dialogDirty=true;
+      if(dialogContext?.type==="meal"&&!event.target.matches("[data-food],#meal-variant")){readMealDraft();renderCombination();}
+    });
+    $("#detail-dialog").addEventListener("change",event=>{
+      dialogDirty=true;
+      if(dialogContext?.type==="meal"&&event.target.matches("[data-food]")) {
+        const row=event.target.closest("[data-choice-group]"),group=groupsFor(dialogContext.plan,dialogContext.meal,dialogContext.draft.variant).find(group=>group.id===row.dataset.choiceGroup),food=group.options.find(food=>food.id===event.target.value),label=row.querySelector("[data-amount]").closest("label");
+        row.querySelector("[data-amount]").value=food.amount??"";label.firstChild.textContent=`Consumo (${food.unit})`;label.querySelector("small").textContent=food.amount===null?"Sem porção presumida":`Plano: ${portion(food)}`;readMealDraft();renderCombination();
+      }else if(dialogContext?.type==="meal"&&event.target.id==="meal-variant") {
+        dialogContext.draft.note=$("#meal-note").value;dialogContext.draft.variant=event.target.value;dialogContext.draft.items=groupsFor(dialogContext.plan,dialogContext.meal,dialogContext.draft.variant).map(group=>({groupId:group.id,foodId:group.options[0].id,amount:group.options[0].amount}));renderMealDialog();
+      }else if(event.target.id==="med-planned")$("#med-form [type=submit]").disabled=!event.target.checked||dialogContext.date>dateKey();
+    });
+    $("#detail-dialog").addEventListener("submit",event=>{
+      event.preventDefault();
+      if(event.target.id==="meal-form")recordMeal("complete");
+      else if(event.target.id==="med-form")recordMed(true);
+      else if(event.target.id==="day-form") {
+        const ctx=dialogContext,form=event.target,water=form.elements.water.value,weight=form.elements.weight.value,note=form.elements.note.value.trim();
+        if(persistDay(ctx.date,(day,at)=>{if(water)day.water.push({amount:Number(water),at});day.weight=weight?Number(weight):null;day.note=note;},`Registros do dia atualizados.${water?`\nÁgua: +${water} ml.`:""}${weight?`\nPeso: ${weight} kg.`:""}${note?`\n${note}`:""}`)){dialogDirty=false;$("#detail-dialog").close();}
+      }
+    });
+    $("#detail-dialog").addEventListener("click",event=>{const mealButton=event.target.closest("[data-meal-status]");if(mealButton)recordMeal(mealButton.dataset.mealStatus);if(event.target.closest("[data-med-skip]"))recordMed(false);});
+
+    const categories=["Proteínas","Carboidratos","Frutas","Legumes","Folhas","Gorduras","Complementos"];
+    const inputField=(label,path,value,type="text",extra="")=>`<label>${escape(label)}<input data-path="${path}" type="${type}" value="${escape(value)}" ${extra}></label>`;
+    const textField=(label,path,value)=>`<label>${escape(label)}<textarea data-path="${path}" maxlength="${path==="guidelines"?10000:2000}" rows="2">${escape(value)}</textarea></label>`;
+    function editorOpenKeys(){return new Set([...$("#profile-view").querySelectorAll("details[data-editor][open]")].map(node=>node.dataset.editor));}
+    function renderProfile(openKeys=new Set()) {
+      const plan=profileDraft,existing=state.plans.some(item=>item.id===plan.id);
+      $("#profile-view").innerHTML=`<div class="profile-toolbar"><label>Plano em edição<select id="profile-plan">${state.plans.map(item=>`<option value="${item.id}" ${item.id===plan.id?"selected":""}>${escape(item.name)} · ${dateLabel(item.start)} a ${dateLabel(item.end)}</option>`).join("")}${!existing?'<option value="new" selected>Novo plano (não salvo)</option>':""}</select></label><button class="button outline" data-editor-action="new-plan">+ Novo plano</button><button class="button secondary" data-editor-action="duplicate-plan">Duplicar plano</button></div>
+        <form id="profile-form" novalidate>
+          <section class="card profile-card"><div class="profile-title"><h2>Dieta e vigência</h2><span id="profile-unsaved" class="badge ${profileDirty?"partial":""}">${profileDirty?"Alterações não salvas":existing?"Plano cadastrado":"Novo plano"}</span></div><p>O plano define as refeições e suplementações da HOME. Início e fim estão incluídos; planos não podem se sobrepor.</p><div class="fields">${inputField("Nome do plano","name",plan.name,"text",'required maxlength="80"')}${inputField("Início","start",plan.start,"date","required")}${inputField("Fim","end",plan.end,"date","required")}</div><p style="margin-top:16px;margin-bottom:0">Dias com registros preservam uma cópia do plano usado. Alterações de alimentos valem para dias ainda sem registros; uma nova dieta pode ser cadastrada em outro período.</p></section>
+          <section class="card profile-card"><div class="profile-title"><h2>Refeições do plano</h2><button type="button" class="button secondary" data-editor-action="add-meal">+ Adicionar refeição</button></div><p>Edite o horário, os grupos e as alternativas. Essas são as escolhas que aparecem ao registrar cada refeição.</p>
+            ${plan.meals.map((meal,mi)=>`<details class="editor" data-editor="meal-${meal.id}" ${openKeys.has(`meal-${meal.id}`)?"open":""}><summary><span>${escape(meal.name)} <span class="muted small">· ${meal.time} · ${meal.groups.length} grupos</span></span></summary><div class="editor-content"><div class="fields">${inputField("Nome",`meals.${mi}.name`,meal.name,"text",'required maxlength="80"')}${inputField("Horário",`meals.${mi}.time`,meal.time,"time","required")}<label>Substituição da refeição inteira<select data-path="meals.${mi}.alternativeMealId"><option value="">Sem substituição</option>${plan.meals.filter(other=>other.id!==meal.id).map(other=>`<option value="${other.id}" ${meal.alternativeMealId===other.id?"selected":""}>${escape(other.name)}</option>`).join("")}</select></label></div>
+            ${meal.groups.map((group,gi)=>`<details class="editor group-editor" data-editor="group-${meal.id}-${group.id}" ${openKeys.has(`group-${meal.id}-${group.id}`)?"open":""}><summary><span>${escape(group.category)} · ${escape(group.label)} <span class="muted small">· ${group.options.length} opções</span></span></summary><div class="editor-content"><div class="fields two"><label>Categoria<select data-path="meals.${mi}.groups.${gi}.category">${[...new Set([...categories,group.category])].map(category=>`<option ${category===group.category?"selected":""}>${escape(category)}</option>`).join("")}</select></label>${inputField("Nome do grupo",`meals.${mi}.groups.${gi}.label`,group.label,"text",'required maxlength="80"')}</div>
+              ${group.options.map((food,fi)=>`<div class="option-row">${inputField("Alimento",`meals.${mi}.groups.${gi}.options.${fi}.name`,food.name,"text",'required maxlength="120"')}${inputField("Porção",`meals.${mi}.groups.${gi}.options.${fi}.amount`,food.amount??"","number",'min="0" max="10000" step="any" placeholder="Opcional"')}<label>Unidade<select data-path="meals.${mi}.groups.${gi}.options.${fi}.unit">${["g","ml","un"].map(unit=>`<option ${unit===food.unit?"selected":""}>${unit}</option>`).join("")}</select></label><button type="button" class="icon-button" aria-label="Excluir alternativa ${escape(food.name)}" data-editor-action="remove-food" data-mi="${mi}" data-gi="${gi}" data-fi="${fi}" ${group.options.length===1?"disabled":""}>${icon("trash",15)}</button></div>`).join("")}
+              <div style="margin-top:15px">${textField("Orientação do grupo",`meals.${mi}.groups.${gi}.note`,group.note)}</div><div class="editor-footer"><button type="button" class="button secondary" data-editor-action="add-food" data-mi="${mi}" data-gi="${gi}">+ Adicionar alternativa</button><button type="button" class="button danger" data-editor-action="remove-group" data-mi="${mi}" data-gi="${gi}">Excluir grupo</button></div></div></details>`).join("")}
+              <div style="margin-top:16px">${textField("Orientação da refeição",`meals.${mi}.note`,meal.note)}</div><div class="editor-footer"><button type="button" class="button secondary" data-editor-action="add-group" data-mi="${mi}">+ Adicionar grupo</button><button type="button" class="button danger" data-editor-action="remove-meal" data-mi="${mi}">Excluir refeição</button></div></div></details>`).join("")||'<p class="muted small">Adicione a primeira refeição para montar esta dieta.</p>'}
+          </section>
+          <section class="card profile-card"><div class="profile-title"><h2>Suplementações e medicamentos</h2><button type="button" class="button secondary" data-editor-action="add-med">+ Adicionar</button></div><p>Cadastre a orientação recebida. Uso condicional não é tratado como obrigatório todos os dias. Horário é opcional; não cria notificações.</p>
+            ${plan.medications.map((med,index)=>`<details class="editor" data-editor="med-${med.id}" ${openKeys.has(`med-${med.id}`)?"open":""}><summary><span>${escape(med.name)} <span class="muted small">· ${med.conditional?"condicional":"diário"}</span></span></summary><div class="editor-content stack"><div class="fields two">${inputField("Nome",`medications.${index}.name`,med.name,"text",'required maxlength="120"')}${inputField("Horário (opcional)",`medications.${index}.time`,med.time,"time")}</div><label class="check-label"><input type="checkbox" data-path="medications.${index}.conditional" ${med.conditional?"checked":""}>Uso condicional, conforme orientação</label>${textField("Como usar / orientação recebida",`medications.${index}.note`,med.note)}${textField("Observação ou alerta a confirmar",`medications.${index}.warning`,med.warning)}<div class="editor-footer"><span class="muted small">Não inferir dose, frequência ou unidade.</span><button type="button" class="button danger" data-editor-action="remove-med" data-index="${index}">Excluir do plano</button></div></div></details>`).join("")||'<p class="muted small">Nenhuma suplementação cadastrada.</p>'}
+          </section>
+          <section class="card profile-card"><div class="profile-title"><h2>Orientações gerais</h2></div><div class="stack">${inputField("Meta de água (ml por dia, opcional)","waterGoal",plan.waterGoal??"","number",'min="1" max="10000" step="1"')}${textField("Orientações (uma por linha)","guidelines",plan.guidelines)}</div></section>
+          <div class="profile-actions"><button type="button" class="button danger" data-editor-action="delete-plan" ${!existing||state.plans.length===1?"disabled":""}>Excluir plano</button><div style="display:flex;gap:10px"><button type="button" class="button outline" data-editor-action="discard">Descartar alterações</button><button type="submit" class="button">Salvar dieta e vigência</button></div></div>
+        </form>
+        <div class="notice" style="margin-top:25px"><p>Esta interface não inclui dietas pessoais. Os dados cadastrados ou importados ficam somente neste navegador, sem login ou sincronização; não são enviados ao GitHub.</p><p>Importe um plano (.json) ou um backup desta versão. Importar um plano preserva os registros; restaurar um backup substitui o histórico após sua confirmação. Exporte antes de limpar dados, trocar de aparelho ou mudar de endereço. Backups da versão antiga “minha-dieta” não são compatíveis.</p><p>No iPhone, abra o endereço HTTPS no Safari e use Compartilhar → Adicionar à Tela de Início. Depois, importe seu plano no modo de acesso que vai utilizar: Safari e atalhos podem ter armazenamento separado. Esta versão não garante funcionamento offline ou notificações.</p><div class="dialog-actions"><button id="import" class="button outline" type="button">Importar plano ou histórico (.json)</button><button id="export" class="button outline" type="button">Baixar plano e histórico (.json)</button></div><input id="import-file" type="file" accept=".json,application/json" aria-label="Escolher plano ou histórico JSON" hidden></div>`;
+    }
+    function markProfileDirty(){profileDirty=true;const badge=$("#profile-unsaved");if(badge){badge.className="badge partial";badge.textContent="Alterações não salvas";}}
+    $("#profile-view").addEventListener("input",event=>{
+      const target=event.target,path=target.dataset.path;if(!path)return;
+      const keys=path.split("."),last=keys.pop();let object=profileDraft;for(const key of keys)object=object[key];
+      object[last]=target.type==="checkbox"?target.checked:target.type==="number"?(target.value===""?null:Number(target.value)):target.value;markProfileDirty();
+    });
+    $("#profile-view").addEventListener("change",event=>{
+      if(event.target.id==="import-file"){const file=event.target.files[0];if(file)importHistory(file);return;}
+      if(event.target.id!=="profile-plan")return;
+      if(profileDirty&&!confirm("Há alterações não salvas. Descartar e abrir outro plano?")){event.target.value=state.plans.some(plan=>plan.id===profileDraft.id)?profileDraft.id:"new";return;}
+      profileDirty=false;profileDraft=clone(state.plans.find(plan=>plan.id===event.target.value));renderProfile();
+    });
+    function nextPlanDates(){const start=shiftDate(state.plans.map(plan=>plan.end).sort().at(-1),1);return{start,end:shiftDate(start,29)};}
+    $("#profile-view").addEventListener("click",event=>{
+      if(event.target.closest("#export")){exportHistory();return;}
+      if(event.target.closest("#import")){$("#import-file").click();return;}
+      const button=event.target.closest("[data-editor-action]");if(!button)return;
+      const action=button.dataset.editorAction,open=editorOpenKeys(),mi=Number(button.dataset.mi),gi=Number(button.dataset.gi),fi=Number(button.dataset.fi),meal=profileDraft.meals[mi];
+      if(["new-plan","duplicate-plan","discard"].includes(action)) {
+        if(profileDirty&&!confirm("Descartar as alterações não salvas do plano?"))return;
+        if(action==="new-plan")profileDraft={id:uid(),name:"Novo plano",...nextPlanDates(),waterGoal:null,meals:[],medications:[],guidelines:""};
+        else if(action==="duplicate-plan")profileDraft={...clone(profileDraft),id:uid(),name:`${profileDraft.name.slice(0,60)} (novo período)`,...nextPlanDates()};
+        else profileDraft=clone(state.plans.find(plan=>plan.id===profileDraft.id)||state.plans[0]);
+        profileDirty=action!=="discard";renderProfile();return;
+      }
+      if(action==="delete-plan") {
+        if(Object.values(state.days).some(day=>day.snapshot?.id===profileDraft.id)){toast("Este plano tem registros e não pode ser excluído. Cadastre outro período.",true);return;}
+        if(!confirm("Excluir este plano cadastrado?"))return;
+        const next=clone(state);next.plans=next.plans.filter(plan=>plan.id!==profileDraft.id);
+        if(persist(next,"Plano excluído.")){profileDraft=clone(state.plans[0]);profileDirty=false;renderProfile();}return;
+      }
+      if(action==="add-meal"){const newMeal={id:uid(),name:"Nova refeição",time:"12:00",alternativeMealId:"",groups:[],note:""};profileDraft.meals.push(newMeal);open.add(`meal-${newMeal.id}`);}
+      else if(action==="remove-meal"){profileDraft.meals.splice(mi,1);profileDraft.meals.forEach(other=>{if(other.alternativeMealId===meal.id)other.alternativeMealId="";});}
+      else if(action==="add-group"){const newGroup=group(uid(),"Carboidratos","Novo grupo",[food(uid(),"",null)]);meal.groups.push(newGroup);open.add(`meal-${meal.id}`);open.add(`group-${meal.id}-${newGroup.id}`);}
+      else if(action==="remove-group")meal.groups.splice(gi,1);
+      else if(action==="add-food")meal.groups[gi].options.push(food(uid(),"",null));
+      else if(action==="remove-food")meal.groups[gi].options.splice(fi,1);
+      else if(action==="add-med"){const med={id:uid(),name:"Nova suplementação",time:"",conditional:false,note:"",warning:""};profileDraft.medications.push(med);open.add(`med-${med.id}`);}
+      else if(action==="remove-med")profileDraft.medications.splice(Number(button.dataset.index),1);
+      else return;
+      markProfileDirty();renderProfile(open);
+    });
+    $("#profile-view").addEventListener("submit",event=>{
+      event.preventDefault();
+      const invalid=event.target.querySelector(":invalid");
+      if(invalid){
+        let details=invalid.closest("details");
+        while(details){details.open=true;details=details.parentElement.closest("details");}
+        event.target.reportValidity();toast("Confira os campos obrigatórios e as quantidades do plano.",true);return;
+      }
+      const draft=clone(profileDraft),next=clone(state),index=next.plans.findIndex(plan=>plan.id===draft.id);
+      draft.name=draft.name.trim();
+      if(index>=0)next.plans[index]=draft;else next.plans.push(draft);
+      if(persist(next,"Dieta e vigência salvas neste navegador.")) {
+        profileDirty=false;profileDraft=clone(draft);
+        if(!currentPlan(selectedDate))selectedDate=currentPlan(dateKey())?dateKey():draft.start;
+        miniMonth=`${selectedDate.slice(0,7)}-01`;renderSidebar();renderHome();renderProfile();
+      }
+    });
+    let importBusy=false;
+    async function importHistory(file) {
+      if(importBusy){toast("Aguarde a importação em andamento.",true);return;}
+      if(!storageReady){toast("Recarregue para recuperar o armazenamento antes de importar.",true);return;}
+      importBusy=true;const originalState=state;
+      try{
+        ensure(file.size<=10*1024*1024,"O arquivo deve ter no máximo 10 MB.");
+        const payload=JSON.parse(await file.text());let next,message;
+        ensure(state===originalState,"O histórico mudou durante a leitura. Selecione o arquivo novamente.");
+        ensure(object(payload)&&payload.version===1,"Arquivo incompatível com esta versão.");
+        if(payload.format==="dieta-plan"){
+          const plan=validatePlan(payload.plan);next=clone(state);
+          if(next.plans.length===1&&next.plans[0].id==="plano-vazio"&&!next.plans[0].meals.length&&!next.plans[0].medications.length&&!Object.values(next.days).some(day=>day.snapshot))next.plans=[];
+          const index=next.plans.findIndex(item=>item.id===plan.id);
+          if(index>=0)next.plans[index]=plan;else next.plans.push(plan);
+          validateState(next);message=`Importar o plano “${plan.name}”, de ${dateLabel(plan.start)} a ${dateLabel(plan.end)}? Os registros existentes serão preservados.`;
+        }else{
+          ensure(payload.format==="dieta-desktop-backup","Selecione um plano ou backup JSON compatível com esta versão.");
+          next=validateState(payload.state);message="Restaurar este backup e SUBSTITUIR todos os planos e registros deste navegador? Exporte o histórico atual antes de continuar.";
+        }
+        if(profileDirty&&!confirm("Há alterações de perfil não salvas. Descartá-las para importar o arquivo?"))return;
+        if(!confirm(message))return;
+        if(persist(next,"Arquivo importado e salvo somente neste navegador.")){
+          profileDirty=false;profileDraft=clone(state.plans[0]);
+          if(!currentPlan(selectedDate))selectedDate=currentPlan(dateKey())?dateKey():state.plans.slice().sort((a,b)=>a.start.localeCompare(b.start))[0].start;
+          miniMonth=`${selectedDate.slice(0,7)}-01`;renderSidebar();switchView("home");
+        }
+      }catch(error){toast(`Não foi possível importar: ${error.message} O histórico não foi substituído.`,true);}
+      finally{importBusy=false;const input=$("#import-file");if(input)input.value="";}
+    }
+    function exportHistory() {
+      if(!storageReady){toast("O histórico não pôde ser carregado com segurança. Não será exportado um backup vazio.",true);return;}
+      const blob=new Blob([JSON.stringify({format:"dieta-desktop-backup",version:1,exportedAt:new Date().toISOString(),state},null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),link=document.createElement("a");
+      link.href=url;link.download=`dieta-desktop-${dateKey()}.json`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("Download solicitado. Confira se o arquivo foi salvo.");
+    }
+    window.addEventListener("beforeunload",event=>{if(profileDirty||dialogDirty){event.preventDefault();event.returnValue="";}});
+    window.addEventListener("storage",event=>{if(event.key===STORAGE_KEY){storageReady=false;$("#storage-warning").textContent="Os dados foram alterados em outra aba. Recarregue antes de registrar para não sobrescrever o histórico.";$("#storage-warning").hidden=false;$("#storage-label").textContent="Recarregue para sincronizar esta aba";if(view==="analysis")renderAnalysis();}});
+    renderSidebar();renderHome();
+  })();
+  </script>
+</body>
+</html>

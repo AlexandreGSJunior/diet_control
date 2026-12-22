@@ -1,0 +1,36 @@
+# Minha dieta
+
+Interface pessoal para registrar alimentacao, suplementacoes e hidratacao.
+Responsiva para computador e iPhone, sem dependencias externas.
+
+## Acesso
+
+https://alexandregsjunior.github.io/diet_control/
+
+No iPhone, abra no Safari e use Compartilhar > Adicionar a Tela de Inicio.
+Depois, entre no Perfil para cadastrar ou importar seu plano JSON.
+
+## Dados e privacidade
+
+- O repositorio contem somente a interface, sem dietas ou prescricoes pessoais.
+- Os registros ficam no navegador, em `localStorage`; nao sao enviados ao GitHub.
+- Nao ha login, sincronizacao entre aparelhos, notificacoes ou garantia de uso offline.
+- Safari e o atalho da Tela de Inicio podem usar armazenamentos separados.
+- Exporte backups regularmente, especialmente antes de limpar dados ou mudar de endereco.
+- Nunca publique planos, backups ou PDFs pessoais neste repositorio.
+- `.gitignore` permite apenas os quatro arquivos publicos deste projeto.
+
+## Importacao
+
+O Perfil aceita JSON de plano (`format: dieta-plan`, `version: 1`) ou backup
+completo (`format: dieta-desktop-backup`, `version: 1`).
+O limite de arquivo e 10 MB.
+
+Importar um plano valida sua vigencia e preserva os registros existentes.
+Restaurar um backup substitui os dados locais somente apos confirmacao.
+Backups do aplicativo anterior `minha-dieta` nao sao compativeis.
+
+## Publicacao
+
+GitHub Pages deve servir a raiz da branch `main`.
+Esta versao publica nao substitui acompanhamento profissional.
