@@ -25,9 +25,12 @@
     button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--color-secondary);outline-offset:3px}
     button,input,select{min-height:42px}
     input,select,textarea{width:100%;border:1px solid var(--color-border);border-radius:var(--radius-button);padding:11px 12px;background:var(--color-surface)}
+    input[type=date],input[type=time]{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;-webkit-appearance:none;appearance:none}
+    input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{min-height:1.5em;text-align:left}
+    input[type=date]::-webkit-datetime-edit,input[type=time]::-webkit-datetime-edit{min-width:0;padding:0}
     input[type=checkbox]{width:18px;min-height:18px;height:18px;accent-color:var(--color-primary);flex:none}
     textarea{resize:vertical;min-height:80px}
-    label{display:block;font-size:12px;font-weight:600}
+    label{display:block;min-width:0;font-size:12px;font-weight:600}
     label>input,label>select,label>textarea{display:block;margin-top:7px;font-size:14px;font-weight:400}
     h1,h2,h3,p{margin:0}h1{font-size:36px;font-weight:700;letter-spacing:-1px;line-height:1.15}h2{font-size:22px;font-weight:650;letter-spacing:-.4px}h3{font-size:16px;font-weight:650}
     svg{display:block;flex:none}.muted{color:var(--color-text-secondary)}.small{font-size:12px}
@@ -152,8 +155,6 @@
     .mobile-date-heading label{font-size:16px;font-weight:650}
     .mobile-date-heading .button{min-height:44px;padding:8px 16px}
     #mobile-date{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;min-height:58px;font-size:20px;font-weight:600;background:var(--color-surface);border-color:var(--color-secondary);-webkit-appearance:none;appearance:none}
-    #mobile-date::-webkit-date-and-time-value{min-height:1.5em;text-align:left}
-    #mobile-date::-webkit-datetime-edit{min-width:0;padding:0}
     .mobile-date-navigation{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
     .mobile-date-navigation .button{min-height:48px;padding:10px 8px;font-size:14px}
     #mobile-date-description{font-size:13px;color:var(--color-text-secondary)}
