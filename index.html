@@ -146,11 +146,14 @@
     [hidden]{display:none!important}
     @media(max-width:1150px){main{padding:26px 24px}.home-grid{grid-template-columns:minmax(0,1fr) 220px;gap:16px}.day-row{gap:8px}.day-heading,.section-title{padding-left:18px;padding-right:18px}.meal-list,.med-list{padding:0 18px}.day-notes{padding:0 18px 20px}.row-subtitle{max-width:260px}}
     @media(max-width:900px){.sidebar{width:180px;padding:24px 14px}.brand{font-size:16px}main{margin-left:180px}.home-grid{grid-template-columns:1fr}.aside-stack{grid-template-columns:1fr 1fr}.fields{grid-template-columns:1fr}.profile-toolbar{flex-wrap:wrap}.profile-toolbar label{flex-basis:100%}.editor .fields{grid-template-columns:1fr}.week{gap:3px}}
-    .mobile-day-picker{display:grid;gap:12px}
+    .mobile-day-picker{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}
+    .mobile-day-picker>*{min-width:0}
     .mobile-date-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
     .mobile-date-heading label{font-size:16px;font-weight:650}
     .mobile-date-heading .button{min-height:44px;padding:8px 16px}
-    #mobile-date{min-height:58px;font-size:20px;font-weight:600;background:var(--color-surface);border-color:var(--color-secondary);min-width:0}
+    #mobile-date{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;min-height:58px;font-size:20px;font-weight:600;background:var(--color-surface);border-color:var(--color-secondary);-webkit-appearance:none;appearance:none}
+    #mobile-date::-webkit-date-and-time-value{min-height:1.5em;text-align:left}
+    #mobile-date::-webkit-datetime-edit{min-width:0;padding:0}
     .mobile-date-navigation{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
     .mobile-date-navigation .button{min-height:48px;padding:10px 8px;font-size:14px}
     #mobile-date-description{font-size:13px;color:var(--color-text-secondary)}
