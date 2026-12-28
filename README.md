@@ -3,6 +3,22 @@
 Interface pessoal para registrar alimentacao, suplementacoes e hidratacao.
 Responsiva para computador e iPhone, sem dependencias externas.
 
+## Interface e acessibilidade
+
+Navegacao por Seu dia, Analise e Meu perfil, com indicacao da aba ativa
+para leitores de tela. O primeiro link permite ir direto ao conteudo pelo teclado.
+O resumo mostra o progresso das refeicoes em uma barra com contagem textual,
+sem exibir progresso quando nao ha refeicoes cadastradas.
+Tipografia, contraste e espacamento priorizam a leitura dos registros;
+no celular, a navegacao permanece na parte inferior da tela.
+No celular, escolha o dia em um campo de data grande ou use Dia anterior,
+Proximo dia e Hoje. A grade semanal e o calendario mensal ficam apenas no computador.
+Verde-petroleo destaca navegacao e resumo; azul identifica hidratacao,
+e um fundo quente separa as observacoes do dia. Os estados tambem usam
+rotulos de texto, sem depender apenas de cores.
+Uma ilustracao vetorial original de alimentos e agua fica embutida no HTML,
+sem imagens externas ou requisicoes de rede para carregar a arte.
+
 ## Acesso
 
 https://alexandregsjunior.github.io/diet_control/
